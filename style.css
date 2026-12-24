@@ -1142,3 +1142,47 @@ body.menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .fs-overlay, .fs-modal, .fs-modal-icon { transition: none; animation: none; }
 }
+
+/* --- Results strip: sits inside the hero, directly under the copy --- */
+.hero-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 2.5vw, 32px);
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 480px) {
+  .hero-results { grid-template-columns: 1fr; gap: 20px; }
+}
+.hero-results .result {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;             /* allow grid children to shrink */
+}
+.hero-results .result-number {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--charcoal);
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  white-space: nowrap;      /* keep "55M+" on one line */
+}
+.hero-results .result-suffix {
+  font-size: 0.55em;
+  font-style: italic;
+  color: var(--plum);
+  margin-left: 2px;
+}
+.hero-results .result-label {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  max-width: 24ch;
+}
+.hero-results .result-label strong { color: var(--charcoal); font-weight: 600; }
