@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Learn From Me — AllisonSaysWhat</title>
-  <meta name="description" content="Learn what makes content go viral — free guide, Viral Hacking Masterclass and coaching.">
+  <meta name="description" content="Learn what makes content go viral — educational resources for creators, delivered through Allison's Stan storefront.">
   <meta property="og:title" content="Learn From Me — AllisonSaysWhat">
   <meta property="og:description" content="Going viral isn't entirely within your control, but understanding why content goes viral is a skill you can develop.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,9 +25,47 @@
     .h2 { font-weight: 700; letter-spacing: -0.025em; }
     .display em, .h2 em { font-style: italic; }
 
-    /* 05. Learn From Me intro */
-    .learn-hero .lead { margin-top: 18px; }
-    .learn-hero .cta-row { margin-top: 28px; }
+    /* Learn From Me primary block */
+    .learn-block {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .learn-block .h2 { margin-bottom: 20px; }
+    .learn-block .lead { margin: 0 auto 18px; }
+    .learn-block .cta-row { justify-content: center; }
+
+    /* Topics list — informational only, no separate CTAs */
+    .learn-topics {
+      list-style: none;
+      margin: 32px auto 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 32px;
+      max-width: 640px;
+      text-align: left;
+    }
+    .learn-topics li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--charcoal);
+    }
+    .learn-topics li::before {
+      content: "";
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      margin-top: 9px;
+      border-radius: 50%;
+      background: var(--plum);
+    }
+    @media (max-width: 560px) {
+      .learn-topics { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -48,7 +86,7 @@
       </ul>
     </nav>
     <div class="header-actions">
-      <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-plum btn-sm">Book a Call</a>
+      <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-plum btn-sm" target="_blank" rel="noopener">Book a Call</a>
       <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -62,95 +100,39 @@
     <li><a href="work-with-me.html">Work With Me</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
-  <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-plum">Book a Call</a>
+  <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-plum" target="_blank" rel="noopener">Book a Call</a>
 </div>
 
 <main>
 
-  <!-- ============ 05. LEARN FROM ME — HERO ============ -->
-  <section class="page-hero learn-hero">
+  <!-- ============ HERO ============ -->
+  <section class="page-hero">
     <div class="container container-narrow">
       <p class="eyebrow" data-reveal>Learn From Me</p>
-      <h1 class="display" data-reveal data-delay="1">learn what makes content <em>go viral.</em></h1>
+      <h1 class="display" data-reveal data-delay="1">Learn what makes content <em>go viral.</em></h1>
       <p class="lead" data-reveal data-delay="2">Going viral isn't entirely within your control, but understanding why content goes viral is a skill you can develop.</p>
-      <p class="lead" data-reveal data-delay="3">Through my educational resources, masterclass and personalized coaching, I teach creators how to reverse-engineer viral content, understand audience behavior and create content strategically instead of relying on guesswork.</p>
-      <div class="cta-row" data-reveal>
-        <a href="#free-guide" class="btn btn-plum btn-arrow">Explore My Resources</a>
-      </div>
     </div>
   </section>
 
-  <!-- ============ FREE GUIDE ============ -->
-  <section id="free-guide" class="section-cream-2">
+  <!-- ============ LEARN FROM ME — single conversion pathway ============ -->
+  <section class="section-cream-2 tight" id="learn">
     <div class="container">
-      <div class="feature-split">
-        <div class="feature-media" data-reveal>
-          <img src="Viral Hooks Vault taupe.png" alt="Free guide — cover placeholder" width="800" height="1000" loading="lazy">
-        </div>
-        <div class="feature-copy" data-reveal data-delay="1">
-          <p class="eyebrow">Free Guide</p>
-          <h2 class="h2">The <em>starting point.</em></h2>
-          <p class="lead">A concise, practical guide to the fundamentals — why attention works the way it does, how hooks earn the watch, and what actually keeps people watching.</p>
-          <ul class="feature-list">
-            <li>Why most content loses attention in the first few seconds</li>
-            <li>How hooks and storytelling work together</li>
-            <li>The basics of retention and audience behaviour</li>
-            <li>What makes content spread organically</li>
-          </ul>
-          <div class="cta-row">
-            <a href="https://stan.store/allisonsayswhat/p/scroll-stopping-beginners-guide-to-viral-content" class="btn btn-plum btn-arrow" rel="noopener">Get the Free Guide</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      <div class="learn-block" data-reveal>
+        <p class="eyebrow">Educational Resources</p>
+        <h2 class="h2">Everything I teach is <em>available through Stan.</em></h2>
+        <p class="lead">Through my educational resources, masterclass and personalized coaching, I teach creators how to reverse-engineer viral content, understand audience behavior and create content strategically instead of relying on guesswork.</p>
 
-  <!-- ============ MASTERCLASS ============ -->
-  <section id="masterclass">
-    <div class="container">
-      <div class="feature-split reverse">
-        <div class="feature-media" data-reveal>
-          <img src="Viral Hacking Masterclass.png" alt="Viral Hacking Masterclass — placeholder" width="800" height="1000" loading="lazy">
-        </div>
-        <div class="feature-copy" data-reveal data-delay="1">
-          <p class="eyebrow">Masterclass</p>
-          <h2 class="h2">Viral Hacking <em>Masterclass.</em></h2>
-          <p class="lead">A deeper, practical dive into how content actually spreads — taught through real principles you can apply immediately to your own work.</p>
-          <ul class="feature-list">
-            <li>Content strategy built around how attention works</li>
-            <li>Hooks that earn the watch</li>
-            <li>Retention and storytelling that keep people watching</li>
-            <li>Audience psychology and platform behaviour</li>
-            <li>Understanding why people share content</li>
-          </ul>
-          <div class="cta-row">
-            <a href="https://stan.store/allisonsayswhat/p/understand-virality-create-it-on-purpose" class="btn btn-primary btn-arrow" rel="noopener">View the Masterclass</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        <ul class="learn-topics">
+          <li>Content strategy foundations</li>
+          <li>Hooks that earn the watch</li>
+          <li>Storytelling that keeps people watching</li>
+          <li>Audience psychology &amp; retention</li>
+          <li>Organic visibility &amp; platform behaviour</li>
+          <li>Reverse-engineering viral content</li>
+        </ul>
 
-  <!-- ============ COACHING ============ -->
-  <section id="coaching" class="section-cream-2">
-    <div class="container">
-      <div class="feature-split">
-        <div class="feature-media" data-reveal>
-          <img src="Coaching.jpg" alt="Coaching — placeholder" width="800" height="1000" loading="lazy">
-        </div>
-        <div class="feature-copy" data-reveal data-delay="1">
-          <p class="eyebrow">Coaching</p>
-          <h2 class="h2">Work on your content <em>directly.</em></h2>
-          <p class="lead">Personal, focused coaching for creators who want to apply these ideas to their own content — with feedback on hooks, structure, storytelling and positioning.</p>
-          <ul class="feature-list">
-            <li>Direct feedback on your own content</li>
-            <li>Strategic input on hooks and retention</li>
-            <li>Guidance on positioning and audience</li>
-            <li>Practical, actionable next steps</li>
-          </ul>
-          <div class="cta-row">
-            <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-plum btn-arrow" rel="noopener">Apply for Coaching</a>
-          </div>
+        <div class="cta-row">
+          <a href="https://stan.store/allisonsayswhat" class="btn btn-plum btn-lg btn-arrow" target="_blank" rel="noopener">Learn From Me</a>
         </div>
       </div>
     </div>
@@ -174,7 +156,7 @@
         <div class="accordion-item" style="border-color: var(--line-light);">
           <button class="accordion-trigger" style="color: var(--cream);" aria-expanded="false">Where do I start?<span class="plus" aria-hidden="true"></span></button>
           <div class="accordion-panel" hidden style="color: rgba(245,240,230,0.75);">
-            <p>Start with the Free Guide for the fundamentals. If you want to go deeper, the Viral Hacking Masterclass builds on those ideas. Coaching is for creators who want personal feedback on their own content.</p>
+            <p>Everything is available through Allison's Stan storefront. Visit the storefront to browse all current educational resources.</p>
           </div>
         </div>
         <div class="accordion-item" style="border-color: var(--line-light);">
@@ -186,27 +168,15 @@
         <div class="accordion-item" style="border-color: var(--line-light);">
           <button class="accordion-trigger" style="color: var(--cream);" aria-expanded="false">How do I access a product after purchase?<span class="plus" aria-hidden="true"></span></button>
           <div class="accordion-panel" hidden style="color: rgba(245,240,230,0.75);">
-            <p>All educational products are delivered through Allison's Stan storefront, and each product links directly to Stan from this page.</p>
+            <p>All educational products are delivered through Allison's Stan storefront.</p>
           </div>
         </div>
         <div class="accordion-item" style="border-color: var(--line-light);">
           <button class="accordion-trigger" style="color: var(--cream);" aria-expanded="false">I'm a brand — can I work with Allison directly?<span class="plus" aria-hidden="true"></span></button>
           <div class="accordion-panel" hidden style="color: rgba(245,240,230,0.75);">
-            <p>Yes. These resources are for learning, while professional services are separate. Head to <a href="work-with-me.html" style="color: var(--plum-light); text-decoration: underline;">Work With Me</a> for strategy, consulting and creative direction, or <a href="for-brands.html" style="color: var(--plum-light); text-decoration: underline;">For Brands</a> for partnerships, UGC, licensing and speaking.</p>
+            <p>Yes. These resources are for learning. For brand partnerships, licensing, speaking, media and other professional inquiries, use the <a href="for-brands.html#brand-inquiry" style="color: var(--plum-light); text-decoration: underline;">brand inquiry form</a>. For personalised coaching, <a href="work-with-me.html" style="color: var(--plum-light); text-decoration: underline;">visit Work With Me</a>.</p>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-banner" id="next-step">
-    <div class="container">
-      <p class="eyebrow light" data-reveal>Not sure where to start?</p>
-      <h2 class="h2" data-reveal data-delay="1">Start with the <em style="color: var(--plum-light);">fundamentals.</em></h2>
-      <p class="lead" data-reveal data-delay="2">The Free Guide is the simplest way in. If you'd rather talk it through, get in touch.</p>
-      <div class="cta-row" data-reveal data-delay="3">
-        <a href="https://stan.store/allisonsayswhat/p/scroll-stopping-beginners-guide-to-viral-content" class="btn btn-primary btn-arrow" rel="noopener">Get the Free Guide</a>
-        <a href="contact.html" class="btn btn-ghost-light">Send a Message</a>
       </div>
     </div>
   </section>
@@ -234,6 +204,7 @@
           </a>
         </div>
       </div>
+
       <div class="footer-col">
         <h4>Explore</h4>
         <ul>
@@ -244,25 +215,28 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
+
       <div class="footer-col">
-        <h4>Work With Me</h4>
+        <h4>For Brands</h4>
         <ul>
-          <li><a href="work-with-me.html#content-strategy">Content Strategy</a></li>
-          <li><a href="work-with-me.html#consulting">Consulting</a></li>
-          <li><a href="work-with-me.html#creative-direction">Creative Direction</a></li>
-          <li><a href="for-brands.html">For Brands</a></li>
+          <li><a href="for-brands.html">Overview</a></li>
+          <li><a href="for-brands.html#brand-partnerships">Brand Partnerships</a></li>
+          <li><a href="for-brands.html#ugc">UGC &amp; Ad Creative</a></li>
+          <li><a href="for-brands.html#licensing">Licensing</a></li>
+          <li><a href="for-brands.html#speaking">Speaking &amp; Media</a></li>
         </ul>
       </div>
+
       <div class="footer-col">
-        <h4>Resources</h4>
+        <h4>Get Started</h4>
         <ul>
-          <li><a href="resources.html#free-guide">Free Guide</a></li>
-          <li><a href="resources.html#masterclass">Viral Hacking Masterclass</a></li>
-          <li><a href="resources.html#coaching">Coaching</a></li>
-          <li><a href="for-brands.html#brand-inquiry">Brand Enquiries</a></li>
+          <li><a href="https://stan.store/allisonsayswhat" target="_blank" rel="noopener">Learn From Me</a></li>
+          <li><a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" target="_blank" rel="noopener">Book a 1:1 Session</a></li>
+          <li><a href="for-brands.html#brand-inquiry">Professional Inquiries</a></li>
         </ul>
       </div>
     </div>
+
     <div class="footer-bottom">
       <span>© <span data-year>2025</span> AllisonSaysWhat. All rights reserved.</span>
       <span>Business email &amp; social links to be added</span>

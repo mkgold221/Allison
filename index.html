@@ -18,9 +18,7 @@
 
   <!-- Homepage section refinements (index only; shared style.css / main.js untouched) -->
   <style>
-    body, button, input, textarea, select {
-      font-family: 'Urbanist', 'Inter', system-ui, -apple-system, sans-serif;
-    }
+    body, button, input, textarea, select { font-family: 'Urbanist', 'Inter', system-ui, -apple-system, sans-serif; }
     h1, h2, h3, h4, h5, h6,
     .display, .h2, .brand-name, .eyebrow, .btn, .pull-quote,
     .result-number, .result-label, .card-link, .nav-list a, .nav-drop-btn {
@@ -30,7 +28,7 @@
     .h2 { font-weight: 700; letter-spacing: -0.025em; }
     .display em, .h2 em { font-style: italic; }
 
-    /* ---------- 02. Performance & credibility panel ---------- */
+    /* 02. Performance & credibility panel */
     .credibility-panel {
       background: var(--charcoal-2);
       border: 1px solid var(--line-light);
@@ -93,7 +91,7 @@
       margin-bottom: 10px;
     }
 
-    /* ---------- 03. Brand philosophy card ---------- */
+    /* 03. Brand philosophy card */
     .philosophy-card {
       background: var(--plum);
       color: var(--cream);
@@ -117,7 +115,7 @@
     }
     .philosophy-card p:last-child { margin-bottom: 0; }
 
-    /* ---------- 04. My Story preview ---------- */
+    /* 04. My Story preview */
     .story-preview .h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); margin-bottom: 16px; }
     .story-preview .story-emphasis {
       font-family: 'Urbanist', 'Inter', sans-serif;
@@ -129,6 +127,44 @@
       margin: 0 0 20px;
     }
     .story-preview .lead { margin-bottom: 0; }
+
+    /* 05 / 06 shared conversion section block */
+    .conversion-block {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .conversion-block .h2 { margin-bottom: 20px; }
+    .conversion-block .lead { margin: 0 auto 18px; }
+    .conversion-block .cta-row { justify-content: center; }
+
+    /* Professional inquiries block on homepage */
+    .inquiry-block {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .inquiry-block .h2 { margin-bottom: 18px; }
+    .inquiry-block .lead { margin: 0 auto 22px; }
+    .inquiry-block .inquiry-tags {
+      list-style: none;
+      padding: 0;
+      margin: 0 auto 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 640px;
+    }
+    .inquiry-block .inquiry-tags li {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line-light);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(245,240,230,0.85);
+    }
+    .inquiry-block .cta-row { justify-content: center; }
 
     @media (max-width: 560px) {
       .credibility-panel { padding: 24px; }
@@ -144,7 +180,6 @@
       <span class="brand-mark" aria-hidden="true">A</span>
       <span class="brand-name">AllisonSaysWhat</span>
     </a>
-
     <nav class="primary-nav" aria-label="Primary">
       <ul class="nav-list">
         <li><a href="index.html" aria-current="page">Home</a></li>
@@ -154,9 +189,8 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-
     <div class="header-actions">
-      <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-plum btn-sm">Book a Call</a>
+      <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-plum btn-sm" target="_blank" rel="noopener">Book a Call</a>
       <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
@@ -173,7 +207,7 @@
     <li><a href="work-with-me.html">Work With Me</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
-  <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-plum">Book a Call</a>
+  <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-plum" target="_blank" rel="noopener">Book a Call</a>
 </div>
 
 <main>
@@ -185,13 +219,11 @@
       <p class="eyebrow">AllisonSaysWhat</p>
       <h1 class="display">Visibility is <em>currency.</em></h1>
       <p class="lead">I'm Allison, a viral content strategist helping creators and brands turn online visibility into real-world opportunities.</p>
-
       <div class="cta-row">
         <a href="resources.html" class="btn btn-primary btn-arrow">Learn From Me</a>
         <a href="work-with-me.html" class="btn btn-ghost">Work With Me</a>
       </div>
     </div>
-
     <div class="hero-visual" data-reveal data-delay="2">
       <figure class="hero-frame">
         <img src="allison viral bestie.png"
@@ -212,34 +244,35 @@
 
     <div class="credibility-panel" data-reveal data-delay="1">
 
+      <!-- Historical achievement — fixed, not part of the ticker -->
       <div class="credibility-item">
         <div class="credibility-number">
-          <span data-count="55">55</span><span class="suffix">M+</span>
+          <span>55</span><span class="suffix">M+</span>
         </div>
         <p class="credibility-desc">Organic views generated across personal and client content in under one year.</p>
       </div>
 
       <div class="credibility-item">
         <div class="credibility-number">
-          <span data-count="30">30</span><span class="suffix">+</span>
+          <span>30</span><span class="suffix">+</span>
         </div>
         <p class="credibility-desc">Videos selected by TikTok and brands for paid promotion and advertising.</p>
       </div>
 
       <div class="credibility-item">
         <div class="credibility-number">
-          <span aria-hidden="true">~</span><span data-count="100">100</span><span class="suffix">M+</span>
+          <span aria-hidden="true">~</span><span>100</span><span class="suffix">M+</span>
         </div>
         <p class="credibility-desc">Estimated views generated through paid amplification.</p>
       </div>
 
-      <!-- Configurable estimated total. Static baseline; no live API connection is implied. -->
+      <!-- Continuous estimated counter — driven by VIEW_COUNTER_CONFIG in main.js -->
       <div class="credibility-item">
-        <div class="credibility-total-label">Estimated total views</div>
+        <div class="credibility-total-label">Estimated Total Views</div>
         <div class="credibility-total-number">
-          <span data-count="155001041">155,001,041</span>
+          <span id="view-counter">155,000,000</span>
         </div>
-        <p class="credibility-desc">Organic and paid promotional views combined.</p>
+        <p class="credibility-desc">Organic and paid promotional views combined — estimated from a verified baseline and an agreed average growth rate. Not a live platform feed.</p>
       </div>
 
     </div>
@@ -250,7 +283,7 @@
 <section class="section-cream-2 tight">
   <div class="container">
     <div class="philosophy-card" data-reveal>
-      <h2 class="h2">Attention Creates <em>Opportunity.</em></h2>
+      <h2 class="h2">attention creates <em>opportunity.</em></h2>
       <p>Visibility isn't just about getting views. It's about what those views can do for you.</p>
       <p>More visibility means more opportunities to grow an audience, attract customers, secure partnerships and generate revenue.</p>
       <p>Understanding what captures attention is one of the most valuable skills you can develop in a digital economy.</p>
@@ -280,20 +313,48 @@
   </div>
 </section>
 
-<!-- ============ 06. WORK WITH ME + TESTIMONIALS ============ -->
+<!-- ============ 05. LEARN FROM ME — single conversion pathway ============ -->
+<section class="section-cream-2" id="learn-from-me">
+  <div class="container">
+    <div class="conversion-block" data-reveal>
+      <p class="eyebrow">Learn From Me</p>
+      <h2 class="h2">Learn what makes content <em>go viral.</em></h2>
+      <p class="lead">Going viral isn't entirely within your control, but understanding why content goes viral is a skill you can develop.</p>
+      <p class="lead">Through my educational resources, masterclass and personalized coaching, I teach creators how to reverse-engineer viral content, understand audience behavior and create content strategically instead of relying on guesswork.</p>
+      <div class="cta-row">
+        <a href="https://stan.store/allisonsayswhat" class="btn btn-plum btn-arrow" target="_blank" rel="noopener">Learn From Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06. WORK WITH ME — single conversion pathway (coaching) ============ -->
 <section class="section-dark" id="work-with-me">
   <div class="container">
+    <div class="conversion-block" data-reveal>
+      <p class="eyebrow light">Work With Me</p>
+      <h2 class="h2" style="color: var(--cream);">Let's create something <em>worth watching.</em></h2>
+      <p class="lead" style="color: rgba(245,240,230,0.78);">Personalised 1:1 coaching for creators who want to apply these principles directly to their own content — hooks, structure, storytelling and audience psychology.</p>
+      <div class="cta-row">
+        <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-primary btn-arrow" target="_blank" rel="noopener">Book a 1:1 Strategy Session</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <div class="section-head center" style="margin-top: 80px;" data-reveal>
-      <p class="eyebrow light">Testimonials</p>
-      <h2 class="h2" style="color: var(--cream);">what people are <em>saying.</em></h2>
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section-cream-2" id="testimonials">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <p class="eyebrow">Testimonials</p>
+      <h2 class="h2">What people are <em>saying.</em></h2>
     </div>
 
     <div class="testimonial-grid" style="margin-top: 40px;">
 
       <article class="testimonial" data-reveal>
-        <p>“Allison helped me go from 200 followers to 1k in a few days! I can’t believe how many followers I’m up to now over 1k and some of my videos having that great views and likes in only a couple of days! Even one of my non talking videos I had like 2K views!!! So many new followers today! 
-          .”</p>
+        <p>“Allison helped me go from 200 followers to 1k in a few days! I can’t believe how many followers I’m up to now over 1k and some of my videos having that great views and likes in only a couple of days! Even one of my non talking videos I had like 2K views!!! So many new followers today!
+        </p>
         <div class="testimonial-author">
           <div class="testimonial-avatar" aria-hidden="true">T</div>
           <div>
@@ -329,15 +390,24 @@
   </div>
 </section>
 
-<!-- ============ FINAL CTA ============ -->
-<section class="cta-banner">
+<!-- ============ 07. PROFESSIONAL INQUIRIES — third conversion pathway ============ -->
+<section class="section-dark" id="professional-inquiries">
   <div class="container">
-    <p class="eyebrow light" data-reveal>Ready when you are</p>
-    <h2 class="h2" data-reveal data-delay="1">Let's create something <em style="color: var(--plum-light);">worth watching.</em></h2>
-    <p class="lead" data-reveal data-delay="2">Interested in working together? Tell me a little about yourself, your brand and what you have in mind.</p>
-    <div class="cta-row" data-reveal data-delay="3">
-      <a href="contact.html" class="btn btn-primary btn-arrow">Get In Touch</a>
-      <a href="work-with-me.html" class="btn btn-ghost-light">Work With Me</a>
+    <div class="inquiry-block" data-reveal>
+      <p class="eyebrow light">Professional Inquiries</p>
+      <h2 class="h2" style="color: var(--cream);">Working with brands <em>and organisations.</em></h2>
+      <p class="lead" style="color: rgba(245,240,230,0.78);">For everything below, use the inquiry form — I'll review it personally and reply directly.</p>
+      <ul class="inquiry-tags">
+        <li>Brand partnerships</li>
+        <li>Content licensing</li>
+        <li>Strategic consulting</li>
+        <li>Creative direction</li>
+        <li>PR &amp; media</li>
+        <li>Speaking</li>
+      </ul>
+      <div class="cta-row">
+        <a href="for-brands.html#brand-inquiry" class="btn btn-primary btn-arrow">Make an Inquiry</a>
+      </div>
     </div>
   </div>
 </section>
@@ -379,22 +449,22 @@
       </div>
 
       <div class="footer-col">
-        <h4>Work With Me</h4>
+        <h4>For Brands</h4>
         <ul>
-          <li><a href="work-with-me.html#content-strategy">Content Strategy</a></li>
-          <li><a href="work-with-me.html#consulting">Consulting</a></li>
-          <li><a href="work-with-me.html#creative-direction">Creative Direction</a></li>
-          <li><a href="for-brands.html">For Brands</a></li>
+          <li><a href="for-brands.html">Overview</a></li>
+          <li><a href="for-brands.html#brand-partnerships">Brand Partnerships</a></li>
+          <li><a href="for-brands.html#ugc">UGC &amp; Ad Creative</a></li>
+          <li><a href="for-brands.html#licensing">Licensing</a></li>
+          <li><a href="for-brands.html#speaking">Speaking &amp; Media</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Resources</h4>
+        <h4>Get Started</h4>
         <ul>
-          <li><a href="resources.html#free-guide">Free Guide</a></li>
-          <li><a href="resources.html#masterclass">Viral Hacking Masterclass</a></li>
-          <li><a href="resources.html#coaching">Coaching</a></li>
-          <li><a href="for-brands.html#brand-inquiry">Brand Enquiries</a></li>
+          <li><a href="https://stan.store/allisonsayswhat" target="_blank" rel="noopener">Learn From Me</a></li>
+          <li><a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" target="_blank" rel="noopener">Book a 1:1 Session</a></li>
+          <li><a href="for-brands.html#brand-inquiry">Professional Inquiries</a></li>
         </ul>
       </div>
     </div>

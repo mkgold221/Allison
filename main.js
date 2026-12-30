@@ -1,4 +1,3 @@
-
 /* ==========================================================================
    AllisonSaysWhat — Main JS
    Vanilla JavaScript — No dependencies
@@ -29,60 +28,42 @@
   }
 
   if (menuToggle && mobileMenu) {
-
     menuToggle.addEventListener('click', function () {
-
       const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-
       if (isOpen) {
         closeMobileMenu(false);
       } else {
         menuToggle.setAttribute('aria-expanded', 'true');
         mobileMenu.hidden = false;
-        requestAnimationFrame(function () {
-          mobileMenu.classList.add('open');
-        });
+        requestAnimationFrame(function () { mobileMenu.classList.add('open'); });
         document.body.classList.add('menu-open');
       }
-
     });
 
     mobileMenu.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        closeMobileMenu(false);
-      });
+      link.addEventListener('click', function () { closeMobileMenu(false); });
     });
-
   }
 
 
   /* ==========================================================================
      Header Scroll State
-     Uses requestAnimationFrame to avoid excessive scroll-event processing.
      ========================================================================== */
 
   const header = document.querySelector('.site-header');
-
   if (header) {
-
     let ticking = false;
-
     const onScroll = function () {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(function () {
-        if (window.scrollY > 20) {
-          header.classList.add('scrolled');
-        } else {
-          header.classList.remove('scrolled');
-        }
+        if (window.scrollY > 20) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
         ticking = false;
       });
     };
-
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-
   }
 
 
@@ -91,17 +72,10 @@
      ========================================================================== */
 
   const revealEls = document.querySelectorAll('[data-reveal]');
-
   if (revealEls.length) {
-
     if (prefersReducedMotion) {
-
-      revealEls.forEach(function (el) {
-        el.classList.add('is-visible');
-      });
-
+      revealEls.forEach(function (el) { el.classList.add('is-visible'); });
     } else if ('IntersectionObserver' in window) {
-
       const io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
@@ -109,52 +83,68 @@
             io.unobserve(entry.target);
           }
         });
-      }, {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px'
-      });
-
-      revealEls.forEach(function (el) {
-        io.observe(el);
-      });
-
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { io.observe(el); });
     } else {
-
-      revealEls.forEach(function (el) {
-        el.classList.add('is-visible');
-      });
-
+      revealEls.forEach(function (el) { el.classList.add('is-visible'); });
     }
-
   }
 
 
   /* ==========================================================================
-     Counters
+     Estimated Total Views — continuous timestamp-based counter
+     --------------------------------------------------------------------------
+     Edit VIEW_COUNTER_CONFIG only. All three values belong together.
+       baseViews       — verified baseline (whole number)
+       baseTimestamp   — reference date in UTC milliseconds (Date.UTC(y,m,d))
+                         month is 0-indexed, so 11 = December
+       viewsPerSecond  — agreed estimated growth rate
 
-     Two distinct behaviours:
+     Behaviour:
+       · value = baseViews + elapsedSeconds * viewsPerSecond
+       · recomputed every 1000 ms
+       · never counts to a fixed end target
+       · never restarts on revisit — always reflects current time
+       · no scroll/reveal dependency
+       · no IntersectionObserver
+       · element id: "view-counter"
+     ========================================================================== */
 
-     1. Historical / one-time animated counters
-        Any [data-count] without data-growth-rate.
-        Animates from 0 to the target once, then stops.
-        Example: 55M+ organic views in under one year.
+  const VIEW_COUNTER_CONFIG = {
+    baseViews: 155000000,                  // 155,000,000 baseline
+    baseTimestamp: Date.UTC(2026, 11, 30), // 30 Dec 2026 (month 0-indexed)
+    viewsPerSecond: 3                      // ~259,200/day estimate
+  };
 
-     2. Configurable continuous counters (estimated)
-        Requires BOTH data-growth-rate > 0 AND data-estimated="true".
-        Baseline is data-count. Growth is views per second.
-        Displays the full formatted value. Updates every ~1s.
-        Never implies a live platform connection — this is a
-        local estimate from a supplied baseline + agreed rate.
-        If configuration is missing or reduced-motion is preferred,
-        falls back to a static display of data-count.
+  let viewCounterInterval = null;
 
-     Examples:
-       <span data-count="55">0</span>
-         → one-time animation to 55
+  function updateCounter() {
+    const elapsedSeconds = Math.max(
+      0,
+      (Date.now() - VIEW_COUNTER_CONFIG.baseTimestamp) / 1000
+    );
 
-       <span data-count="100000000" data-growth-rate="5.5" data-estimated="true">0</span>
-         → animates to 100,000,000, then adds 5.5/sec,
-           with an accessible "estimated" marker.
+    const estimatedViews = Math.floor(
+      VIEW_COUNTER_CONFIG.baseViews +
+      elapsedSeconds * VIEW_COUNTER_CONFIG.viewsPerSecond
+    );
+
+    const counter = document.getElementById('view-counter');
+
+    if (counter) {
+      counter.textContent = estimatedViews.toLocaleString('en-US');
+    }
+  }
+
+  if (document.getElementById('view-counter') && !viewCounterInterval) {
+    updateCounter();
+    viewCounterInterval = setInterval(updateCounter, 1000);
+  }
+
+
+  /* ==========================================================================
+     One-time animated counters (historical / fixed stats only)
+     Excludes #view-counter which uses the timestamp-based approach.
      ========================================================================== */
 
   function formatNumber(num, decimals) {
@@ -164,8 +154,20 @@
     return parts.join('.');
   }
 
-  function animateCounter(el, target, decimals, duration, onComplete) {
+  function animateCounter(el) {
+    const target = parseFloat(el.dataset.count);
+    if (isNaN(target)) return;
+
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+
+    if (prefersReducedMotion) {
+      el.textContent = formatNumber(target, decimals);
+      return;
+    }
+
+    const duration = 1600;
     const start = performance.now();
+
     function tick(now) {
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
@@ -175,80 +177,30 @@
         requestAnimationFrame(tick);
       } else {
         el.textContent = formatNumber(target, decimals);
-        if (onComplete) onComplete();
       }
     }
     requestAnimationFrame(tick);
   }
 
-  function startContinuousCounter(el, initialValue, growthRate, decimals) {
-    let currentValue = initialValue;
-    return setInterval(function () {
-      currentValue += growthRate;
-      el.textContent = formatNumber(currentValue, decimals);
-    }, 1000);
-  }
-
-  function initCounter(el) {
-
-    const target = parseFloat(el.dataset.count);
-    if (isNaN(target)) return;
-
-    const decimals = parseInt(el.dataset.decimals || '0', 10);
-    const growthRate = parseFloat(el.dataset.growthRate || '0');
-    const isEstimated = el.dataset.estimated === 'true';
-
-    // Reduced motion — show static value, no continuous updates.
-    if (prefersReducedMotion) {
-      el.textContent = formatNumber(target, decimals);
-      return;
-    }
-
-    // Mark estimate for accessibility when continuous updates will occur.
-    if (isEstimated && growthRate > 0) {
-      el.setAttribute('title', 'Estimated value — updates over time');
-      el.setAttribute('aria-label', 'Estimated value, updating');
-    }
-
-    animateCounter(el, target, decimals, 1600, function () {
-      if (growthRate > 0) {
-        startContinuousCounter(el, target, growthRate, decimals);
-      }
-    });
-
-  }
-
-  const counters = document.querySelectorAll('[data-count]');
-
+  const counters = document.querySelectorAll('[data-count]:not(#view-counter)');
   if (counters.length) {
-
     if ('IntersectionObserver' in window) {
-
       const cio = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            initCounter(entry.target);
+            animateCounter(entry.target);
             cio.unobserve(entry.target);
           }
         });
       }, { threshold: 0.5 });
-
-      counters.forEach(function (el) {
-        cio.observe(el);
-      });
-
+      counters.forEach(function (el) { cio.observe(el); });
     } else {
-
       counters.forEach(function (el) {
         const target = parseFloat(el.dataset.count);
         const decimals = parseInt(el.dataset.decimals || '0', 10);
-        if (!isNaN(target)) {
-          el.textContent = formatNumber(target, decimals);
-        }
+        if (!isNaN(target)) el.textContent = formatNumber(target, decimals);
       });
-
     }
-
   }
 
 
@@ -257,29 +209,22 @@
      ========================================================================== */
 
   document.querySelectorAll('.accordion-trigger').forEach(function (trigger) {
-
     trigger.addEventListener('click', function () {
-
       const expanded = trigger.getAttribute('aria-expanded') === 'true';
       trigger.setAttribute('aria-expanded', String(!expanded));
-
       const panel = trigger.nextElementSibling;
       if (panel && panel.classList.contains('accordion-panel')) {
         panel.hidden = expanded;
       }
-
     });
-
   });
 
 
   /* ==========================================================================
      Form Validation
-     Preserves native validation. Does not interfere with FormSubmit.
      ========================================================================== */
 
   document.querySelectorAll('form[data-validate]').forEach(function (form) {
-
     const fields = form.querySelectorAll('input, select, textarea');
 
     function showError(field) {
@@ -298,36 +243,25 @@
       field.removeAttribute('aria-invalid');
       const fieldWrap = field.closest('.field');
       const errorEl = fieldWrap ? fieldWrap.querySelector('.field-error') : null;
-      if (errorEl) {
-        errorEl.textContent = '';
-      }
+      if (errorEl) errorEl.textContent = '';
     }
 
     fields.forEach(function (field) {
-
       field.addEventListener('input', function () {
-        // Live revalidation only after the field has been marked invalid.
         if (field.classList.contains('invalid')) {
-          if (field.checkValidity()) {
-            clearError(field);
-          } else {
-            showError(field);
-          }
+          if (field.checkValidity()) clearError(field);
+          else showError(field);
         }
       });
-
       field.addEventListener('blur', function () {
         if (field.hasAttribute('required') && !field.checkValidity()) {
           showError(field);
         }
       });
-
     });
 
     form.addEventListener('submit', function (e) {
-
       let firstInvalid = null;
-
       fields.forEach(function (field) {
         if (!field.checkValidity()) {
           showError(field);
@@ -336,24 +270,17 @@
           clearError(field);
         }
       });
-
       if (firstInvalid) {
         e.preventDefault();
         firstInvalid.focus();
-        firstInvalid.scrollIntoView({
-          behavior: 'smooth',
-          block: 'center'
-        });
+        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
-
     });
-
   });
 
 
   /* ==========================================================================
-     Date Inputs — min = user's local calendar today
-     Avoids UTC offset shifting the "today" boundary.
+     Date Inputs — local calendar today
      ========================================================================== */
 
   (function () {
@@ -362,7 +289,6 @@
       now.getFullYear() + '-' +
       String(now.getMonth() + 1).padStart(2, '0') + '-' +
       String(now.getDate()).padStart(2, '0');
-
     document.querySelectorAll('input[type="date"]').forEach(function (input) {
       input.setAttribute('min', minDate);
     });
@@ -379,7 +305,7 @@
 
 
   /* ==========================================================================
-     External Links — open in new tab with safe rel
+     External Links — new tab with safe rel
      ========================================================================== */
 
   document.querySelectorAll('a[href^="http"]').forEach(function (link) {
@@ -391,103 +317,75 @@
 
 
   /* ==========================================================================
-     Success Popup — global helpers
+     Success Popup helpers
      ========================================================================== */
 
   let lastFocusedElement = null;
 
   window.openFsPopup = function () {
-
     const overlay = document.getElementById('fsSuccessPopup');
     if (!overlay) return;
-
     lastFocusedElement = document.activeElement;
-
     overlay.classList.add('open');
     overlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-
     const closeBtn = overlay.querySelector('.fs-close');
-    if (closeBtn) {
-      closeBtn.focus();
-    }
-
+    if (closeBtn) closeBtn.focus();
   };
 
   window.closeFsPopup = function () {
-
     const overlay = document.getElementById('fsSuccessPopup');
     if (!overlay) return;
-
     overlay.classList.remove('open');
     overlay.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-
     if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
       lastFocusedElement.focus();
       lastFocusedElement = null;
     }
-
   };
 
   const fsOverlay = document.getElementById('fsSuccessPopup');
-
   if (fsOverlay) {
-
     fsOverlay.addEventListener('click', function (e) {
-      if (e.target === fsOverlay) {
-        closeFsPopup();
-      }
+      if (e.target === fsOverlay) closeFsPopup();
     });
-
     const closeBtn = fsOverlay.querySelector('.fs-close');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', closeFsPopup);
-    }
-
+    if (closeBtn) closeBtn.addEventListener('click', closeFsPopup);
   }
 
 
   /* ==========================================================================
-     Global Escape Handler — popup (priority) then mobile menu
+     Global Escape Handler
      ========================================================================== */
 
   document.addEventListener('keydown', function (e) {
-
     if (e.key !== 'Escape') return;
-
     const popup = document.getElementById('fsSuccessPopup');
     if (popup && popup.classList.contains('open')) {
       closeFsPopup();
       return;
     }
-
     if (menuToggle && menuToggle.getAttribute('aria-expanded') === 'true') {
       closeMobileMenu(true);
     }
-
   });
 
 
   /* ==========================================================================
-     Focus Trap — only active while the popup is open
+     Focus Trap — popup only
      ========================================================================== */
 
   document.addEventListener('keydown', function (e) {
-
     if (e.key !== 'Tab') return;
-
     const overlay = document.getElementById('fsSuccessPopup');
     if (!overlay || !overlay.classList.contains('open')) return;
-
     const focusable = overlay.querySelectorAll(
       'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
     );
     if (!focusable.length) return;
-
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
-
     if (e.shiftKey && document.activeElement === first) {
       e.preventDefault();
       last.focus();
@@ -495,86 +393,156 @@
       e.preventDefault();
       first.focus();
     }
-
   });
-
-
-  /* ==========================================================================
-     NITROSEND INTEGRATION POINT
-     Reserved for future approved NitroSend integration.
-     ========================================================================== */
-
-  /* ==========================================================================
-     ANALYTICS INTEGRATION POINT
-     Reserved for approved analytics integration.
-     ========================================================================== */
 
 })();
 
 
 /* ==========================================================================
    FORMSUBMIT.CO AJAX INTEGRATION
-   20-second timeout, duplicate-submission guard, response validation.
-   Success popup is only shown after FormSubmit confirms success.
+   JSON attempt → FormData retry → inline fallback with mailto.
+   Success popup only after FormSubmit confirms success.
    ========================================================================== */
 
 (function () {
   'use strict';
 
+  function extractRecipient(form) {
+    try {
+      const m = form.action.match(/formsubmit\.co\/([^/?#]+)/);
+      if (m && m[1]) {
+        const decoded = decodeURIComponent(m[1]);
+        if (decoded.indexOf('@') !== -1) return decoded;
+      }
+    } catch (e) { /* ignore */ }
+    return 'activationwithallison@gmail.com';
+  }
+
+  function buildMailto(form) {
+    const formData = new FormData(form);
+    const lines = [];
+    formData.forEach(function (value, key) {
+      if (key.charAt(0) === '_') return;
+      if (String(value).trim() === '') return;
+      lines.push(key + ': ' + value);
+    });
+    const recipient = extractRecipient(form);
+    const subject = 'Website enquiry';
+    const body = lines.join('\n');
+    return 'mailto:' + recipient +
+           '?subject=' + encodeURIComponent(subject) +
+           '&body=' + encodeURIComponent(body);
+  }
+
+  function getStatusEl(form) {
+    let status = form.querySelector('.form-status');
+    if (!status) {
+      status = document.createElement('div');
+      status.className = 'form-status';
+      status.setAttribute('role', 'alert');
+      status.style.cssText =
+        'margin-top:12px;padding:12px 14px;border:1px solid #B5405B;' +
+        'border-radius:10px;background:rgba(181,64,91,0.06);' +
+        'color:#B5405B;font-size:14px;line-height:1.5;';
+      form.appendChild(status);
+    }
+    return status;
+  }
+
+  function clearStatus(form) {
+    const status = form.querySelector('.form-status');
+    if (status) status.remove();
+  }
+
+  function showFallbackStatus(form, message) {
+    const status = getStatusEl(form);
+    status.textContent = '';
+    const text = document.createElement('div');
+    text.textContent = message;
+    status.appendChild(text);
+    const link = document.createElement('a');
+    link.href = buildMailto(form);
+    link.textContent = 'Send this message by email instead';
+    link.style.cssText =
+      'display:inline-block;margin-top:8px;font-weight:600;' +
+      'text-decoration:underline;color:inherit;';
+    status.appendChild(link);
+  }
+
   document.querySelectorAll('form[data-fs-form]').forEach(function (form) {
-
     form.addEventListener('submit', async function (e) {
-
-      // If form validation already blocked the submit, do nothing.
       if (e.defaultPrevented) return;
-
       e.preventDefault();
-
-      // Prevent duplicate submissions while a request is in flight.
       if (form.dataset.submitting === 'true') return;
+
+      clearStatus(form);
 
       const submitBtn = form.querySelector('button[type="submit"]');
       const originalText = submitBtn ? submitBtn.textContent : 'Send Message';
-
       form.dataset.submitting = 'true';
-
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending...';
       }
 
       const controller = new AbortController();
-      const timeout = setTimeout(function () {
-        controller.abort();
-      }, 20000);
+      const timeout = setTimeout(function () { controller.abort(); }, 20000);
+      const formData = new FormData(form);
 
+      let endpoint;
       try {
-
-        const formData = new FormData(form);
-        const formObject = Object.fromEntries(formData.entries());
-
-        const endpoint = new URL(form.action);
-
+        endpoint = new URL(form.action);
         if (endpoint.hostname !== 'formsubmit.co') {
           throw new Error('Incorrect FormSubmit endpoint.');
         }
-
         if (!endpoint.pathname.startsWith('/ajax/')) {
           endpoint.pathname = '/ajax' + endpoint.pathname;
         }
+      } catch (cfgErr) {
+        clearTimeout(timeout);
+        form.dataset.submitting = 'false';
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+        showFallbackStatus(form, 'Form configuration error: ' + cfgErr.message);
+        return;
+      }
 
-        const response = await fetch(endpoint.toString(), {
+      async function sendJson() {
+        const payload = Object.fromEntries(formData.entries());
+        delete payload._captcha;
+        delete payload._honey;
+        return fetch(endpoint.toString(), {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
-          body: JSON.stringify(formObject),
+          body: JSON.stringify(payload),
           signal: controller.signal
         });
+      }
+
+      async function sendFormData() {
+        return fetch(endpoint.toString(), {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: formData,
+          signal: controller.signal
+        });
+      }
+
+      try {
+        let response;
+        try {
+          response = await sendJson();
+        } catch (firstError) {
+          if (firstError.name === 'AbortError') throw firstError;
+          response = await sendFormData();
+        }
 
         const responseText = await response.text();
-
         let data;
         try {
           data = JSON.parse(responseText);
@@ -598,43 +566,33 @@
           );
         }
 
-        // Confirmed success — only now do we reset and show the popup.
         form.reset();
         openFsPopup();
 
       } catch (error) {
-
         let message;
-
         if (error.name === 'AbortError') {
           message =
-            'TIMEOUT: FormSubmit did not respond within 20 seconds. ' +
+            'The form service did not respond within 20 seconds. ' +
             'Check your internet connection and try again.';
         } else if (error instanceof TypeError) {
           message =
-            'NETWORK ERROR: The browser could not complete the request. ' +
-            'Check your internet connection or browser restrictions.';
+            'The browser could not reach formsubmit.co. ' +
+            'This is usually caused by an ad blocker, a privacy extension, ' +
+            'or a network that blocks the form service. ' +
+            'You can send the same message by email instead:';
         } else {
           message = error.message;
         }
-
-        console.error('Form submission failed:', message);
-        alert('YOUR MESSAGE COULD NOT BE CONFIRMED.\n\n' + message);
-
+        showFallbackStatus(form, message);
       } finally {
-
         clearTimeout(timeout);
         form.dataset.submitting = 'false';
-
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = originalText;
         }
-
       }
-
     });
-
   });
-
 })();

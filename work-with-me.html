@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Work With Me — AllisonSaysWhat</title>
-  <meta name="description" content="Content Strategy, Consulting, Creative Direction, Content and Audience Development, Strategic Content Support — strategic support for creators, brands and businesses, built on understanding attention.">
+  <meta name="description" content="Personalised 1:1 coaching for creators — apply the principles of attention directly to your own content.">
   <meta property="og:title" content="Work With Me — AllisonSaysWhat">
-  <meta property="og:description" content="Strategy built on understanding attention. Strategic support for creators, brands and businesses.">
+  <meta property="og:description" content="Personalised 1:1 coaching for creators — hooks, structure, storytelling and audience psychology.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
@@ -14,102 +14,68 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 
-  <!-- Typography + page refinements (work-with-me only; shared style.css / main.js untouched) -->
   <style>
-    body, button, input, textarea, select {
-      font-family: 'Urbanist', 'Inter', system-ui, -apple-system, sans-serif;
-    }
+    body, button, input, textarea, select { font-family: 'Urbanist', 'Inter', system-ui, -apple-system, sans-serif; }
     h1, h2, h3, h4, h5, h6,
     .display, .h2, .brand-name, .eyebrow, .btn, .pull-quote,
     .result-number, .result-label, .card-link, .nav-list a, .nav-drop-btn {
       font-family: 'Urbanist', 'Inter', system-ui, -apple-system, sans-serif;
     }
-    .display { font-weight: 700; letter-spacing: -0.02em; }
-    .h2 { font-weight: 600; letter-spacing: -0.015em; }
+    .display { font-weight: 800; letter-spacing: -0.032em; }
+    .h2 { font-weight: 700; letter-spacing: -0.025em; }
     .display em, .h2 em { font-style: italic; }
 
-    /* Service card hierarchy */
-    .service-card {
+    /* Coaching primary block */
+    .coaching-block {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .coaching-block .h2 { margin-bottom: 20px; }
+    .coaching-block .lead { margin: 0 auto 18px; }
+    .coaching-block .cta-row { justify-content: center; }
+
+    /* Topics list — informational, no CTA */
+    .coaching-topics {
+      list-style: none;
+      margin: 32px auto 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 32px;
+      max-width: 640px;
+      text-align: left;
+    }
+    .coaching-topics li {
       display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .service-card .icon {
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-    .service-card h3 {
-      margin-bottom: 14px;
-    }
-    .service-card p {
-      line-height: 1.6;
-    }
-    .service-meta {
-      display: grid;
-      gap: 14px;
-      margin: 20px 0 0;
-      padding-top: 20px;
-      border-top: 1px solid rgba(0,0,0,0.08);
-    }
-    .service-meta > div {
-      display: grid;
-      grid-template-columns: 96px 1fr;
-      gap: 16px;
-      align-items: baseline;
-    }
-    .service-meta dt,
-    .service-meta .meta-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      opacity: 0.6;
-    }
-    .service-meta dd,
-    .service-meta .meta-value {
-      margin: 0;
-      font-size: 0.98rem;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 15.5px;
       line-height: 1.55;
+      color: var(--cream);
     }
-    .service-card .card-link {
-      margin-top: 24px;
+    .coaching-topics li::before {
+      content: "";
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      margin-top: 9px;
+      border-radius: 50%;
+      background: var(--plum-light);
     }
     @media (max-width: 560px) {
-      .service-meta > div {
-        grid-template-columns: 1fr;
-        gap: 4px;
-      }
+      .coaching-topics { grid-template-columns: 1fr; }
     }
 
-    /* Intro supporting line */
-    .work-intro-note {
-      margin-top: 24px;
-      font-size: 1rem;
-      line-height: 1.6;
-      opacity: 0.8;
+    /* Professional inquiries redirect */
+    .pro-redirect {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
     }
-    .work-intro-note a {
-      color: var(--plum, #7a4a63);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .work-intro-note a:hover { opacity: 0.75; }
-
-    /* Cross-link to For Brands */
-    .brand-crosslink {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-      font-size: 0.95rem;
-      opacity: 0.85;
-    }
-    .brand-crosslink a {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .brand-crosslink a:hover { opacity: 0.7; }
+    .pro-redirect .h2 { margin-bottom: 18px; }
+    .pro-redirect .lead { margin: 0 auto 22px; }
+    .pro-redirect .cta-row { justify-content: center; }
   </style>
 </head>
 <body>
@@ -130,7 +96,7 @@
       </ul>
     </nav>
     <div class="header-actions">
-      <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-plum btn-sm">Book a Call</a>
+      <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-plum btn-sm" target="_blank" rel="noopener">Book a Call</a>
       <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -144,131 +110,52 @@
     <li><a href="work-with-me.html">Work With Me</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
-  <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-plum">Book a Call</a>
+  <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-plum" target="_blank" rel="noopener">Book a Call</a>
 </div>
 
 <main>
 
   <!-- ============ HERO ============ -->
   <section class="page-hero">
-    <div class="container">
+    <div class="container container-narrow">
       <p class="eyebrow" data-reveal>Work With Me</p>
       <h1 class="display" data-reveal data-delay="1">Strategy built on <em>understanding attention.</em></h1>
-      <p class="lead" data-reveal data-delay="2">Strategic support for creators, brands and businesses — through content strategy, consulting and creative direction, grounded in how people actually behave online.</p>
-      <p class="work-intro-note" data-reveal data-delay="3">If you want to understand the thinking behind the work, read <a href="about.html">Allison's story</a>.</p>
+      <p class="lead" data-reveal data-delay="2">Personalised 1:1 coaching for creators — bring your own content and we'll work through it together. For professional services, see the inquiry section below.</p>
     </div>
   </section>
 
-  <!-- ============ SERVICES ============ -->
-  <section class="tight" id="services">
+  <!-- ============ COACHING — single conversion pathway ============ -->
+  <section class="section-dark tight" id="coaching">
     <div class="container">
-      <div class="section-head" data-reveal>
-        <p class="eyebrow">Services</p>
-        <h2 class="h2">Five ways to <em>work together.</em></h2>
-        <p class="lead">Each engagement is shaped around the brand, the goal and the audience — not a one-size-fits-all package.</p>
+      <div class="coaching-block" data-reveal>
+        <p class="eyebrow light">Personalised Coaching</p>
+        <h2 class="h2" style="color: var(--cream);">Work on your content <em>directly.</em></h2>
+        <p class="lead" style="color: rgba(245,240,230,0.78);">Focused, 1:1 coaching for creators who want to apply these ideas to their own content — with feedback on hooks, structure, storytelling and positioning.</p>
+
+        <ul class="coaching-topics">
+          <li>Direct feedback on your own content</li>
+          <li>Strategic input on hooks and retention</li>
+          <li>Guidance on positioning and audience</li>
+          <li>Practical, actionable next steps</li>
+        </ul>
+
+        <div class="cta-row">
+          <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-primary btn-lg btn-arrow" target="_blank" rel="noopener">Book a 1:1 Strategy Session</a>
+        </div>
       </div>
-
-      <div class="grid grid-2" style="margin-top: 56px;">
-
-        <article class="card service-card" data-reveal id="content-strategy">
-          <div class="icon" aria-hidden="true">01</div>
-          <h3>Content Strategy</h3>
-          <p>A clear, practical strategy built around your goals and your audience — covering positioning, format, hooks, structure and the storytelling decisions that make content connect.</p>
-          <dl class="service-meta">
-            <div>
-              <dt class="meta-label">Suits</dt>
-              <dd class="meta-value">Creators and brands who want a documented direction their content can follow.</dd>
-            </div>
-            <div>
-              <dt class="meta-label">Value</dt>
-              <dd class="meta-value">Every post has a reason to exist — so content stops feeling random and starts building toward something.</dd>
-            </div>
-          </dl>
-          <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="card-link btn-arrow">Discuss content strategy</a>
-        </article>
-
-        <article class="card service-card" data-reveal data-delay="1" id="consulting">
-          <div class="icon" aria-hidden="true">02</div>
-          <h3>Consulting</h3>
-          <p>Direct, focused input on your content — what's working, what isn't, and what to change. Ideal for creators and teams who want a sharp outside perspective.</p>
-          <dl class="service-meta">
-            <div>
-              <dt class="meta-label">Suits</dt>
-              <dd class="meta-value">Creators and teams who want clarity on specific content decisions, fast.</dd>
-            </div>
-            <div>
-              <dt class="meta-label">Value</dt>
-              <dd class="meta-value">Clear decisions you can act on immediately, informed by real attention principles.</dd>
-            </div>
-          </dl>
-          <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="card-link btn-arrow">Request consulting</a>
-        </article>
-
-        <article class="card service-card" data-reveal id="creative-direction">
-          <div class="icon" aria-hidden="true">03</div>
-          <h3>Creative Direction</h3>
-          <p>Direction for content that needs to feel right — tone, pacing, hooks, storytelling choices and the overall creative idea behind what you're making.</p>
-          <dl class="service-meta">
-            <div>
-              <dt class="meta-label">Suits</dt>
-              <dd class="meta-value">Brands and creators with a clear idea — who need the execution to hold together.</dd>
-            </div>
-            <div>
-              <dt class="meta-label">Value</dt>
-              <dd class="meta-value">Content that communicates clearly without losing personality or point of view.</dd>
-            </div>
-          </dl>
-          <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="card-link btn-arrow">Discuss creative direction</a>
-        </article>
-
-        <article class="card service-card" data-reveal data-delay="1" id="audience-development">
-          <div class="icon" aria-hidden="true">04</div>
-          <h3>Content &amp; Audience Development</h3>
-          <p>Support for growing an audience deliberately — understanding retention, what keeps people watching, and how to turn viewers into people who return.</p>
-          <dl class="service-meta">
-            <div>
-              <dt class="meta-label">Suits</dt>
-              <dd class="meta-value">Creators who are publishing consistently and want to build a relationship, not just a view count.</dd>
-            </div>
-            <div>
-              <dt class="meta-label">Value</dt>
-              <dd class="meta-value">A stronger, more consistent audience over time — viewers who come back, not just pass through.</dd>
-            </div>
-          </dl>
-          <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="card-link btn-arrow">Request audience development</a>
-        </article>
-
-        <article class="card service-card" data-reveal id="strategic-support" style="grid-column: 1 / -1;">
-          <div class="icon" aria-hidden="true">05</div>
-          <h3>Strategic Content Support</h3>
-          <p>Ongoing, practical support for content decisions — reviews, feedback and guidance for creators and teams who want consistent strategic input without a full engagement.</p>
-          <dl class="service-meta">
-            <div>
-              <dt class="meta-label">Suits</dt>
-              <dd class="meta-value">Creators and teams already producing content who want a strategic sounding board as they go.</dd>
-            </div>
-            <div>
-              <dt class="meta-label">Value</dt>
-              <dd class="meta-value">A steady input that keeps your content sharp — without the commitment of a full engagement.</dd>
-            </div>
-          </dl>
-          <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="card-link btn-arrow">Discuss ongoing support</a>
-        </article>
-
-      </div>
-      
     </div>
   </section>
 
-  <!-- ============ APPOINTMENT ============ -->
-  <section id="appointment" class="section-cream-2">
-    <div class="container container-narrow center">
-      <p class="eyebrow" data-reveal>Next Step</p>
-      <h2 class="h2" data-reveal data-delay="1">Let's find a time <em>to talk.</em></h2>
-      <p class="lead" data-reveal data-delay="2">Submit an appointment request and Allison will personally review it and respond to arrange a suitable time. A request is a starting point — not a confirmed booking.</p>
-      <div class="cta-row" style="justify-content: center;" data-reveal data-delay="3">
-        <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-plum btn-lg btn-arrow">Request an Appointment</a>
-        <a href="contact.html" class="btn btn-ghost">Send a Message</a>
+  <!-- ============ PROFESSIONAL INQUIRIES REDIRECT ============ -->
+  <section class="section-cream-2 tight" id="professional-inquiries">
+    <div class="container">
+      <div class="pro-redirect" data-reveal>
+        <p class="eyebrow">Professional Inquiries</p>
+        <h2 class="h2">Brand partnerships, licensing <em>or speaking?</em></h2>
+        <p class="lead">Brand partnerships, content licensing, strategic consulting, creative direction, PR and media, and speaking opportunities all go through the inquiry form. Coaching and professional engagements are kept separate — this is the right route for anything outside 1:1 coaching.</p>
+        <div class="cta-row">
+          <a href="for-brands.html#brand-inquiry" class="btn btn-plum btn-arrow">Make an Inquiry</a>
+        </div>
       </div>
     </div>
   </section>
@@ -296,6 +183,7 @@
           </a>
         </div>
       </div>
+
       <div class="footer-col">
         <h4>Explore</h4>
         <ul>
@@ -306,26 +194,28 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
+
       <div class="footer-col">
-        <h4>Work With Me</h4>
+        <h4>For Brands</h4>
         <ul>
-          <li><a href="work-with-me.html#content-strategy">Content Strategy</a></li>
-          <li><a href="work-with-me.html#consulting">Consulting</a></li>
-          <li><a href="work-with-me.html#creative-direction">Creative Direction</a></li>
-          <li><a href="for-brands.html">For Brands</a></li>
-          <li><a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf">Book a Call</a></li>
+          <li><a href="for-brands.html">Overview</a></li>
+          <li><a href="for-brands.html#brand-partnerships">Brand Partnerships</a></li>
+          <li><a href="for-brands.html#ugc">UGC &amp; Ad Creative</a></li>
+          <li><a href="for-brands.html#licensing">Licensing</a></li>
+          <li><a href="for-brands.html#speaking">Speaking &amp; Media</a></li>
         </ul>
       </div>
+
       <div class="footer-col">
-        <h4>Resources</h4>
+        <h4>Get Started</h4>
         <ul>
-          <li><a href="resources.html#free-guide">Free Guide</a></li>
-          <li><a href="resources.html#masterclass">Viral Hacking Masterclass</a></li>
-          <li><a href="resources.html#coaching">Coaching</a></li>
-          <li><a href="for-brands.html#brand-inquiry">Brand Enquiries</a></li>
+          <li><a href="https://stan.store/allisonsayswhat" target="_blank" rel="noopener">Learn From Me</a></li>
+          <li><a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" target="_blank" rel="noopener">Book a 1:1 Session</a></li>
+          <li><a href="for-brands.html#brand-inquiry">Professional Inquiries</a></li>
         </ul>
       </div>
     </div>
+
     <div class="footer-bottom">
       <span>© <span data-year>2025</span> AllisonSaysWhat. All rights reserved.</span>
       <span>Business email &amp; social links to be added</span>
