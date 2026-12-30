@@ -3,17 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About Allison — AllisonSaysWhat</title>
+  <title>My Story — AllisonSaysWhat</title>
   <meta name="description" content="Allison's story — from feeling uncomfortable with visibility to helping creators and brands understand attention and content strategy.">
-  <meta property="og:title" content="About Allison — AllisonSaysWhat">
-  <meta property="og:description" content="From behind-the-scenes marketer to Viral Content Strategist and Creator Educator.">
+  <meta property="og:title" content="My Story — AllisonSaysWhat">
+  <meta property="og:description" content="I spent most of my life fearing visibility. Now I teach creators and brands how to turn visibility into currency.">
   <meta property="og:type" content="profile">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+
+  <!-- Typography + storytelling refinements (about page only; shared style.css / main.js untouched) -->
+  <style>
+    body, button, input, textarea, select {
+      font-family: 'Urbanist', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    h1, h2, h3, h4, h5, h6,
+    .display, .h2, .brand-name, .eyebrow, .btn, .pull-quote,
+    .result-number, .result-label, .card-link, .nav-list a, .nav-drop-btn {
+      font-family: 'Urbanist', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .display { font-weight: 700; letter-spacing: -0.02em; }
+    .h2 { font-weight: 600; letter-spacing: -0.015em; }
+    .display em, .h2 em { font-style: italic; }
+
+    /* Storytelling rhythm */
+    .story-copy p + p { margin-top: 1.1em; }
+    .story-copy .eyebrow { margin-bottom: 14px; }
+    .story-copy .h2 { margin-bottom: 18px; }
+
+    /* 55M+ milestone */
+    .milestone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin: 8px auto 30px;
+    }
+    .milestone-number {
+      font-size: clamp(3.5rem, 11vw, 7.5rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.035em;
+      color: var(--cream);
+    }
+    .milestone-label {
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      opacity: 0.85;
+      color: var(--cream);
+    }
+
+    /* Stage list inside the experiment section */
+    .story-list {
+      list-style: none;
+      padding: 0;
+      margin: 28px 0 0;
+      display: grid;
+      gap: 14px;
+    }
+    .story-list li {
+      position: relative;
+      padding-left: 26px;
+      line-height: 1.5;
+    }
+    .story-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0.65;
+    }
+  </style>
 </head>
 <body>
 
@@ -26,33 +90,9 @@
     <nav class="primary-nav" aria-label="Primary">
       <ul class="nav-list">
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html" aria-current="page">About</a></li>
-        <li class="has-dropdown">
-          <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Work With Me <svg viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-          <ul class="dropdown" role="menu">
-            <li><a href="work-with-me.html#content-strategy">Content Strategy</a></li>
-            <li><a href="work-with-me.html#consulting">Consulting</a></li>
-            <li><a href="work-with-me.html#creative-direction">Creative Direction</a></li>
-            <li><a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf">Book an Appointment</a></li>
-          </ul>
-        </li>
-        <li class="has-dropdown">
-          <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">For Brands <svg viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-          <ul class="dropdown" role="menu">
-            <li><a href="for-brands.html#brand-partnerships">Brand Partnerships</a></li>
-            <li><a href="for-brands.html#ugc">UGC &amp; Ad Creative</a></li>
-            <li><a href="for-brands.html#licensing">Licensing</a></li>
-            <li><a href="for-brands.html#speaking">Speaking &amp; Media</a></li>
-          </ul>
-        </li>
-        <li class="has-dropdown">
-          <button class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Resources <svg viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-          <ul class="dropdown" role="menu">
-            <li><a href="resources.html#free-guide">Free Guide</a></li>
-            <li><a href="resources.html#masterclass">Viral Hacking Masterclass</a></li>
-            <li><a href="resources.html#coaching">Coaching</a></li>
-          </ul>
-        </li>
+        <li><a href="about.html" aria-current="page">My Story</a></li>
+        <li><a href="resources.html">Learn From Me</a></li>
+        <li><a href="work-with-me.html">Work With Me</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -66,33 +106,9 @@
 <div class="mobile-menu" id="mobileMenu" hidden>
   <ul class="mobile-nav">
     <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li>
-      <button class="mobile-sub-toggle" aria-expanded="false">Work With Me <svg viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-      <ul class="mobile-sub" hidden>
-        <li><a href="work-with-me.html#content-strategy">Content Strategy</a></li>
-        <li><a href="work-with-me.html#consulting">Consulting</a></li>
-        <li><a href="work-with-me.html#creative-direction">Creative Direction</a></li>
-        <li><a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf">Book an Appointment</a></li>
-      </ul>
-    </li>
-    <li>
-      <button class="mobile-sub-toggle" aria-expanded="false">For Brands <svg viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-      <ul class="mobile-sub" hidden>
-        <li><a href="for-brands.html#brand-partnerships">Brand Partnerships</a></li>
-        <li><a href="for-brands.html#ugc">UGC &amp; Ad Creative</a></li>
-        <li><a href="for-brands.html#licensing">Licensing</a></li>
-        <li><a href="for-brands.html#speaking">Speaking &amp; Media</a></li>
-      </ul>
-    </li>
-    <li>
-      <button class="mobile-sub-toggle" aria-expanded="false">Resources <svg viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-      <ul class="mobile-sub" hidden>
-        <li><a href="resources.html#free-guide">Free Guide</a></li>
-        <li><a href="resources.html#masterclass">Viral Hacking Masterclass</a></li>
-        <li><a href="resources.html#coaching">Coaching</a></li>
-      </ul>
-    </li>
+    <li><a href="about.html">My Story</a></li>
+    <li><a href="resources.html">Learn From Me</a></li>
+    <li><a href="work-with-me.html">Work With Me</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
   <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-plum">Book a Call</a>
@@ -100,30 +116,62 @@
 
 <main>
 
+  <!-- ============ OPENING STATEMENT ============ -->
   <section class="page-hero">
     <div class="container">
-      <p class="eyebrow" data-reveal>About Allison</p>
+      <p class="eyebrow" data-reveal>My Story</p>
       <h1 class="display" data-reveal data-delay="1">I spent most of my life <em>fearing visibility.</em></h1>
       <p class="lead" data-reveal data-delay="2">Now I teach creators and brands how to turn visibility into currency.</p>
     </div>
   </section>
 
+  <!-- ============ STAGE 1 — BEHIND THE SCENES ============ -->
   <section class="tight">
+    <div class="container container-narrow story-copy">
+      <p class="eyebrow" data-reveal>Behind the scenes</p>
+      <h2 class="h2" data-reveal data-delay="1">I was always comfortable helping <em>other people</em> get attention.</h2>
+      <p class="lead" data-reveal data-delay="2">I spent most of my career behind the scenes in marketing and social media. I was always comfortable helping other people and brands get attention, but I hated being visible myself and avoided being the person in front of the camera.</p>
+      <!-- Allison can expand this chapter with additional personal story copy here. -->
+    </div>
+  </section>
+
+  <!-- ============ STAGE 2 — FEAR OF VISIBILITY ============ -->
+  <section class="section-cream-2 tight">
     <div class="container">
       <div class="feature-split">
         <div class="feature-media" data-reveal>
           <img src="allison sunset.png" alt="Allison — full-body black-lace rooftop sunset" width="800" height="1000" loading="lazy">
         </div>
-        <div class="feature-copy" data-reveal data-delay="1">
-          <p class="lead">I spent most of my career behind the scenes in marketing and social media. I was always comfortable helping other people and brands get attention, but I hated being visible myself and avoided being the person in front of the camera.</p>
-          <p class="lead">Over the last year, I intentionally pushed myself into the spotlight and treated my own content like a giant experiment. I tested different topics, niches, hooks, storytelling styles, audience psychology, retention patterns, and platform behaviour — because I wanted to understand what actually makes people stop, watch, share and remember something.</p>
+        <div class="feature-copy story-copy" data-reveal data-delay="1">
+          <p class="eyebrow">Fearing visibility</p>
+          <h2 class="h2">I avoided being <em>the person in front of the camera.</em></h2>
+          <p class="lead">I hated being visible myself. For a long time, staying behind the scenes felt safer than putting my face, my voice and my ideas out in public.</p>
+          <!-- Additional story copy about Allison's relationship with visibility can be added here. -->
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ============ STAGE 3 — THE DECISION & THE EXPERIMENT ============ -->
+  <section class="tight">
+    <div class="container container-narrow story-copy">
+      <p class="eyebrow" data-reveal>The experiment</p>
+      <h2 class="h2" data-reveal data-delay="1">I decided to push myself <em>into the spotlight.</em></h2>
+      <p class="lead" data-reveal data-delay="2">Over the last year, I intentionally pushed myself into the spotlight and treated my own content like a giant experiment. I tested different topics, niches, hooks, storytelling styles, audience psychology, retention patterns, and platform behaviour — because I wanted to understand what actually makes people stop, watch, share and remember something.</p>
+
+      <ul class="story-list" data-reveal data-delay="3">
+        <li>Topics &amp; niches</li>
+        <li>Hooks &amp; storytelling styles</li>
+        <li>Audience psychology</li>
+        <li>Retention patterns</li>
+        <li>Platform behaviour</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ STAGE 4 — WHAT SHE LEARNED ============ -->
   <section class="section-cream-2 tight">
-    <div class="container container-narrow center">
+    <div class="container container-narrow center story-copy">
       <p class="eyebrow" data-reveal>What the experiment taught me</p>
       <blockquote class="pull-quote" style="margin: 0 auto 28px;" data-reveal data-delay="1">
         Visibility isn't just about being seen. It creates opportunity.
@@ -133,26 +181,36 @@
     </div>
   </section>
 
+  <!-- ============ 55M+ MILESTONE ============ -->
+  <section class="section-dark tight">
+    <div class="container container-narrow center story-copy">
+      <p class="eyebrow light" data-reveal>The result</p>
+      <div class="milestone" data-reveal data-delay="1">
+        <span class="milestone-number">55M+</span>
+        <span class="milestone-label">organic views in under one year</span>
+      </div>
+      <p class="lead" data-reveal data-delay="2">That year of experimentation generated more than 55 million organic views across my own content in under a year — and even more when client results and platform-paid amplification are included.</p>
+    </div>
+  </section>
+
+  <!-- ============ STAGE 5 — WHAT SHE DOES NOW ============ -->
   <section>
     <div class="container">
       <div class="feature-split reverse">
         <div class="feature-media" data-reveal>
           <img src="allison striped shirt.png" alt="Allison — black-lace with phone against concrete barrier" width="800" height="1000" loading="lazy">
         </div>
-        <div class="feature-copy" data-reveal data-delay="1">
+        <div class="feature-copy story-copy" data-reveal data-delay="1">
           <p class="eyebrow">What I do now</p>
           <h2 class="h2">From behind the scenes <em>to in front of the camera.</em></h2>
-          <p class="lead">That year of experimentation generated more than 55 million organic views across my own content in under a year — and even more when client results and platform-paid amplification are included.</p>
           <p class="lead">Today I help creators and brands apply the same lessons: how to earn attention with hooks that hold, tell stories that make people stay, and build a content strategy grounded in how people actually behave online.</p>
-          <div class="cta-row">
-            <a href="resources.html" class="btn btn-primary btn-arrow">Explore Resources</a>
-            <a href="work-with-me.html" class="btn btn-ghost">Work With Me</a>
-          </div>
+          <!-- Additional copy about Allison's current work can be added here. -->
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ============ CLOSING QUOTE ============ -->
   <section class="section-dark tight">
     <div class="container container-narrow center">
       <blockquote class="pull-quote" style="margin: 0 auto;" data-reveal>
@@ -162,20 +220,35 @@
     </div>
   </section>
 
-  <section class="cta-banner">
+  <!-- ============ TRANSITION INTO LEARN FROM ME / WORK WITH ME ============ -->
+  <section class="section-cream-2" id="next-step">
     <div class="container">
-      <p class="eyebrow light" data-reveal>Learn From Me</p>
-      <h2 class="h2" data-reveal data-delay="1">Want to <em style="color: var(--plum-light);">start learning?</em></h2>
-      <p class="lead" data-reveal data-delay="2">Guides, masterclasses and coaching are the fastest way to apply these ideas to your own content.</p>
-      <div class="cta-row" data-reveal data-delay="3">
-        <a href="resources.html" class="btn btn-primary btn-arrow">Explore Resources</a>
-        <a href="work-with-me.html" class="btn btn-ghost-light">Work With Me</a>
+      <div class="section-head center" data-reveal>
+        <p class="eyebrow">Where to next</p>
+        <h2 class="h2">Two ways to <em>keep going.</em></h2>
+        <p class="lead">Apply these lessons to your own content, or bring me in to work on strategy together.</p>
+      </div>
+
+      <div class="grid grid-2" style="margin-top: 56px;">
+        <article class="card" data-reveal>
+          <div class="icon" aria-hidden="true">01</div>
+          <h3>Learn From Me</h3>
+          <p>Content strategy, hooks, storytelling, audience psychology and organic visibility — taught through guides, masterclasses and coaching.</p>
+          <a href="resources.html" class="card-link btn-arrow">Explore Resources</a>
+        </article>
+
+        <article class="card" data-reveal data-delay="1">
+          <div class="icon" aria-hidden="true">02</div>
+          <h3>Work With Me</h3>
+          <p>Strategy, consulting, creative direction and brand partnerships for creators and brands who want content built on a real understanding of attention.</p>
+          <a href="work-with-me.html" class="card-link btn-arrow">Explore Working Together</a>
+        </article>
       </div>
     </div>
   </section>
 
 </main>
-  
+
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -186,26 +259,27 @@
         </a>
         <p>Helping creators and brands understand attention, develop stronger content strategies and create content people actually want to watch.</p>
         <div class="social-row social-icons" aria-label="Social media">
-  <a href="https://www.instagram.com/allisonsayswhat?knvt=MWxheXl4MWsxOTNheg==" aria-label="Instagram">
-    <i class="fa-brands fa-instagram"></i>
-  </a>
+          <a href="https://www.instagram.com/allisonsayswhat?knvt=MWxheXl4MWsxOTNheg==" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
 
-  <a href="https://www.tiktok.com/@allisonsayswhat?_r=1&_t=ZS-9CQogd5TE3C" aria-label="TikTok">
-    <i class="fa-brands fa-tiktok"></i>
-  </a>
+          <a href="https://www.tiktok.com/@allisonsayswhat?_r=1&_t=ZS-9CQogd5TE3C" aria-label="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
 
-  <a href="https://www.facebook.com/Allisonsayswhat" aria-label="Facebook">
-    <i class="fa-brands fa-facebook-f"></i>
-  </a>
+          <a href="https://www.facebook.com/Allisonsayswhat" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
         </div>
       </div>
       <div class="footer-col">
         <h4>Explore</h4>
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
+          <li><a href="about.html">My Story</a></li>
+          <li><a href="resources.html">Learn From Me</a></li>
+          <li><a href="work-with-me.html">Work With Me</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <li><a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf">Book a Call</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -215,6 +289,7 @@
           <li><a href="work-with-me.html#consulting">Consulting</a></li>
           <li><a href="work-with-me.html#creative-direction">Creative Direction</a></li>
           <li><a href="for-brands.html">For Brands</a></li>
+          <li><a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf">Book a Call</a></li>
         </ul>
       </div>
       <div class="footer-col">
