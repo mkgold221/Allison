@@ -4,10 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Learn From Me — AllisonSaysWhat</title>
-  <meta name="description" content="Free guide, Viral Hacking Masterclass and coaching — learn content strategy, hooks, storytelling, audience psychology, retention and organic visibility.">
+  <meta name="description" content="Learn what makes content go viral — free guide, Viral Hacking Masterclass and coaching.">
   <meta property="og:title" content="Learn From Me — AllisonSaysWhat">
-  <meta property="og:description" content="Learn the fundamentals of attention — content strategy, hooks, storytelling, audience psychology, retention and organic visibility.">
-  <meta property="og:type" content="website">
+  <meta property="og:description" content="Going viral isn't entirely within your control, but understanding why content goes viral is a skill you can develop.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
@@ -15,52 +14,20 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 
-  <!-- Typography + offering refinements (resources page only; shared style.css / main.js untouched) -->
   <style>
-    body, button, input, textarea, select {
-      font-family: 'Urbanist', 'Inter', system-ui, -apple-system, sans-serif;
-    }
+    body, button, input, textarea, select { font-family: 'Urbanist', 'Inter', system-ui, -apple-system, sans-serif; }
     h1, h2, h3, h4, h5, h6,
     .display, .h2, .brand-name, .eyebrow, .btn, .pull-quote,
     .result-number, .result-label, .card-link, .nav-list a, .nav-drop-btn {
       font-family: 'Urbanist', 'Inter', system-ui, -apple-system, sans-serif;
     }
-    .display { font-weight: 700; letter-spacing: -0.02em; }
-    .h2 { font-weight: 600; letter-spacing: -0.015em; }
+    .display { font-weight: 800; letter-spacing: -0.032em; }
+    .h2 { font-weight: 700; letter-spacing: -0.025em; }
     .display em, .h2 em { font-style: italic; }
 
-    /* Offering number badge to give each product its own identity */
-    .offering-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      opacity: 0.7;
-      margin-bottom: 14px;
-    }
-    .offering-tag .num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      border: 1px solid currentColor;
-      font-size: 0.72rem;
-      letter-spacing: 0;
-      opacity: 0.9;
-    }
-
-    /* Keep feature lists readable and scannable */
-    .feature-list { margin-top: 18px; }
-    .feature-list li { line-height: 1.5; }
-
-    /* FAQ readability */
-    .accordion-trigger { text-align: left; }
-    .accordion-panel p { line-height: 1.65; margin: 0; }
+    /* 05. Learn From Me intro */
+    .learn-hero .lead { margin-top: 18px; }
+    .learn-hero .cta-row { margin-top: 28px; }
   </style>
 </head>
 <body>
@@ -100,39 +67,15 @@
 
 <main>
 
-  <!-- ============ PAGE HERO ============ -->
-  <section class="page-hero">
-    <div class="container">
+  <!-- ============ 05. LEARN FROM ME — HERO ============ -->
+  <section class="page-hero learn-hero">
+    <div class="container container-narrow">
       <p class="eyebrow" data-reveal>Learn From Me</p>
-      <h1 class="display" data-reveal data-delay="1">Learn the fundamentals <em>of attention.</em></h1>
-      <p class="lead" data-reveal data-delay="2">I teach content strategy, hooks, storytelling, audience psychology, retention and organic visibility — so you can understand why content works, not just copy what's trending.</p>
-    </div>
-  </section>
-
-  <!-- ============ THREE OFFERINGS OVERVIEW ============ -->
-  <section class="tight">
-    <div class="container">
-      <div class="grid grid-3">
-        <article class="card" data-reveal>
-          <div class="offering-tag"><span class="num">01</span> Start here</div>
-          <h3>Free Guide</h3>
-          <p>The starting point — the fundamentals of attention, hooks, storytelling and audience behaviour.</p>
-          <a href="#free-guide" class="card-link btn-arrow">See the Free Guide</a>
-        </article>
-
-        <article class="card" data-reveal data-delay="1">
-          <div class="offering-tag"><span class="num">02</span> Go deeper</div>
-          <h3>Viral Hacking Masterclass</h3>
-          <p>The deeper educational experience — content strategy, hooks, retention, storytelling, audience psychology and platform behaviour.</p>
-          <a href="#masterclass" class="card-link btn-arrow">See the Masterclass</a>
-        </article>
-
-        <article class="card" data-reveal data-delay="2">
-          <div class="offering-tag"><span class="num">03</span> Personal support</div>
-          <h3>Coaching</h3>
-          <p>Focused, personal feedback on your own content, positioning, hooks and storytelling.</p>
-          <a href="#coaching" class="card-link btn-arrow">See Coaching</a>
-        </article>
+      <h1 class="display" data-reveal data-delay="1">learn what makes content <em>go viral.</em></h1>
+      <p class="lead" data-reveal data-delay="2">Going viral isn't entirely within your control, but understanding why content goes viral is a skill you can develop.</p>
+      <p class="lead" data-reveal data-delay="3">Through my educational resources, masterclass and personalized coaching, I teach creators how to reverse-engineer viral content, understand audience behavior and create content strategically instead of relying on guesswork.</p>
+      <div class="cta-row" data-reveal>
+        <a href="#free-guide" class="btn btn-plum btn-arrow">Explore My Resources</a>
       </div>
     </div>
   </section>
@@ -145,7 +88,7 @@
           <img src="Viral Hooks Vault taupe.png" alt="Free guide — cover placeholder" width="800" height="1000" loading="lazy">
         </div>
         <div class="feature-copy" data-reveal data-delay="1">
-          <div class="offering-tag"><span class="num">01</span> Free Guide</div>
+          <p class="eyebrow">Free Guide</p>
           <h2 class="h2">The <em>starting point.</em></h2>
           <p class="lead">A concise, practical guide to the fundamentals — why attention works the way it does, how hooks earn the watch, and what actually keeps people watching.</p>
           <ul class="feature-list">
@@ -155,7 +98,6 @@
             <li>What makes content spread organically</li>
           </ul>
           <div class="cta-row">
-            <!-- STAN PRODUCT URL — existing link preserved -->
             <a href="https://stan.store/allisonsayswhat/p/scroll-stopping-beginners-guide-to-viral-content" class="btn btn-plum btn-arrow" rel="noopener">Get the Free Guide</a>
           </div>
         </div>
@@ -171,7 +113,7 @@
           <img src="Viral Hacking Masterclass.png" alt="Viral Hacking Masterclass — placeholder" width="800" height="1000" loading="lazy">
         </div>
         <div class="feature-copy" data-reveal data-delay="1">
-          <div class="offering-tag"><span class="num">02</span> Masterclass</div>
+          <p class="eyebrow">Masterclass</p>
           <h2 class="h2">Viral Hacking <em>Masterclass.</em></h2>
           <p class="lead">A deeper, practical dive into how content actually spreads — taught through real principles you can apply immediately to your own work.</p>
           <ul class="feature-list">
@@ -182,7 +124,6 @@
             <li>Understanding why people share content</li>
           </ul>
           <div class="cta-row">
-            <!-- STAN PRODUCT URL — existing link preserved -->
             <a href="https://stan.store/allisonsayswhat/p/understand-virality-create-it-on-purpose" class="btn btn-primary btn-arrow" rel="noopener">View the Masterclass</a>
           </div>
         </div>
@@ -198,7 +139,7 @@
           <img src="Coaching.jpg" alt="Coaching — placeholder" width="800" height="1000" loading="lazy">
         </div>
         <div class="feature-copy" data-reveal data-delay="1">
-          <div class="offering-tag"><span class="num">03</span> Coaching</div>
+          <p class="eyebrow">Coaching</p>
           <h2 class="h2">Work on your content <em>directly.</em></h2>
           <p class="lead">Personal, focused coaching for creators who want to apply these ideas to their own content — with feedback on hooks, structure, storytelling and positioning.</p>
           <ul class="feature-list">
@@ -208,7 +149,6 @@
             <li>Practical, actionable next steps</li>
           </ul>
           <div class="cta-row">
-            <!-- STAN / PLATFORM URL — existing link preserved -->
             <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-plum btn-arrow" rel="noopener">Apply for Coaching</a>
           </div>
         </div>
@@ -259,7 +199,6 @@
     </div>
   </section>
 
-  <!-- ============ NEXT STEP ============ -->
   <section class="cta-banner" id="next-step">
     <div class="container">
       <p class="eyebrow light" data-reveal>Not sure where to start?</p>
@@ -287,11 +226,9 @@
           <a href="https://www.instagram.com/allisonsayswhat?knvt=MWxheXl4MWsxOTNheg==" aria-label="Instagram">
             <i class="fa-brands fa-instagram"></i>
           </a>
-
           <a href="https://www.tiktok.com/@allisonsayswhat?_r=1&_t=ZS-9CQogd5TE3C" aria-label="TikTok">
             <i class="fa-brands fa-tiktok"></i>
           </a>
-
           <a href="https://www.facebook.com/Allisonsayswhat" aria-label="Facebook">
             <i class="fa-brands fa-facebook-f"></i>
           </a>

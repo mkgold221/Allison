@@ -6,7 +6,7 @@
   <title>Contact — AllisonSaysWhat</title>
   <meta name="description" content="Get in touch with Allison — general enquiries, brand partnerships, appointments and more.">
   <meta property="og:title" content="Contact — AllisonSaysWhat">
-  <meta property="og:description" content="Get in touch with Allison.">
+  <meta property="og:description" content="Let's connect. Interested in working together? Tell me a little about yourself, your brand and what you have in mind.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
@@ -24,15 +24,15 @@
     .result-number, .result-label, .card-link, .nav-list a, .nav-drop-btn {
       font-family: 'Urbanist', 'Inter', system-ui, -apple-system, sans-serif;
     }
-    .display { font-weight: 700; letter-spacing: -0.02em; }
-    .h2 { font-weight: 600; letter-spacing: -0.015em; }
+    .display { font-weight: 800; letter-spacing: -0.032em; }
+    .h2 { font-weight: 700; letter-spacing: -0.025em; }
     .display em, .h2 em { font-style: italic; }
 
     /* Contact grid */
     .contact-grid {
       display: grid;
       grid-template-columns: minmax(240px, 1fr) minmax(0, 1.5fr);
-      gap: 56px;
+      gap: clamp(32px, 5vw, 56px);
       align-items: start;
     }
     @media (max-width: 900px) {
@@ -94,7 +94,26 @@
     }
     .contact-pathways li a:hover { opacity: 0.7; }
 
-    /* Form refinements */
+    /* Form card + refinements (07. Contact design) */
+    .contact-card {
+      background: var(--cream-3);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 5vw, 52px);
+      box-shadow: var(--shadow-md);
+    }
+    .contact-card .h2 {
+      margin-bottom: 14px;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+    }
+    .contact-card .contact-lead {
+      color: var(--muted);
+      font-size: clamp(1rem, 1.4vw, 1.12rem);
+      line-height: 1.6;
+      margin: 0 0 28px;
+      max-width: none;
+    }
+
     .contact-form {
       display: flex;
       flex-direction: column;
@@ -109,20 +128,21 @@
       font-size: 0.88rem;
       font-weight: 600;
       letter-spacing: 0.01em;
+      color: var(--charcoal);
     }
     .contact-form .field input,
     .contact-form .field select,
     .contact-form .field textarea {
       width: 100%;
       padding: 14px 16px;
-      border-radius: 6px;
-      border: 1px solid rgba(0,0,0,0.15);
-      background: #fff;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--cream);
       font-size: 1rem;
       font-family: inherit;
       line-height: 1.4;
-      color: inherit;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      color: var(--charcoal);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
     .contact-form .field textarea {
       min-height: 150px;
@@ -132,8 +152,9 @@
     .contact-form .field select:focus,
     .contact-form .field textarea:focus {
       outline: none;
+      background: #fff;
       border-color: var(--plum, #7a4a63);
-      box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+      box-shadow: 0 0 0 3px rgba(107,74,91,0.15);
     }
     .contact-form .field input::placeholder,
     .contact-form .field textarea::placeholder {
@@ -161,11 +182,8 @@
       margin: 0;
     }
     .contact-form .btn {
+      width: 100%;
       min-width: 200px;
-    }
-    li{
-      text-decoration: none;
-      list-style: none;
     }
     @media (max-width: 640px) {
       .contact-form .field input,
@@ -174,8 +192,6 @@
         padding: 13px 14px;
         font-size: 16px;
       }
-      .contact-form .btn { width: 100%; }
-      
     }
   </style>
 </head>
@@ -230,6 +246,7 @@
     <div class="container">
       <div class="contact-grid">
 
+        <!-- Existing info block retained -->
         <aside class="contact-info-block" data-reveal>
 
           <div class="contact-info-item">
@@ -265,63 +282,83 @@
 
         </aside>
 
+        <!-- Updated form card using 07 Contact design copy & fields -->
         <div data-reveal data-delay="1">
-          <h2 class="h2" style="margin-bottom: 28px;">Send a message.</h2>
+          <div class="contact-card">
 
-          <form
-            name="general-contact"
-            method="POST"
-            action="https://formsubmit.co/activationwithallison@gmail.com"
-            data-fs-form
-            data-validate
-            class="form contact-form"
-            novalidate>
+            <h2 class="h2">let's connect.</h2>
+            <p class="contact-lead">Interested in working together? Tell me a little about yourself, your brand and what you have in mind.</p>
 
-            <input type="hidden" name="_subject" value="New message from AllisonSaysWhat website">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="true">
-            <input type="text" name="_honey" style="display:none">
+            <form
+              name="general-contact"
+              method="POST"
+              action="https://formsubmit.co/activationwithallison@gmail.com"
+              data-fs-form
+              data-validate
+              class="form contact-form"
+              novalidate>
 
-            <div class="field">
-              <label for="gc-name">Full name *</label>
-              <input id="gc-name" name="Full Name" type="text" required autocomplete="name" placeholder="Your name">
-              <span class="field-error" aria-live="polite"></span>
-            </div>
+              <input type="hidden" name="_subject" value="New message from AllisonSaysWhat website">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_captcha" value="true">
+              <input type="text" name="_honey" style="display:none">
 
-            <div class="field">
-              <label for="gc-email">Email address *</label>
-              <input id="gc-email" name="Email" type="email" required autocomplete="email" placeholder="you@example.com">
-              <span class="field-error" aria-live="polite"></span>
-            </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="gc-name">Full name *</label>
+                  <input id="gc-name" name="Full Name" type="text" required autocomplete="name" placeholder="Your name">
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label for="gc-email">Email address *</label>
+                  <input id="gc-email" name="Email" type="email" required autocomplete="email" placeholder="you@example.com">
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+              </div>
 
-            <div class="field">
-              <label for="gc-category">Inquiry category *</label>
-              <select id="gc-category" name="Inquiry Category" required>
-                <option value="">Select a category…</option>
-                <option>General Question</option>
-                <option>Content Strategy</option>
-                <option>Consulting</option>
-                <option>Creative Direction</option>
-                <option>Brand Collaboration</option>
-                <option>Speaking or Media</option>
-                <option>Resources &amp; Education</option>
-                <option>Other</option>
-              </select>
-              <span class="field-error" aria-live="polite"></span>
-            </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="gc-company">Brand or company</label>
+                  <input id="gc-company" name="Brand or Company" type="text" autocomplete="organization" placeholder="Optional">
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label for="gc-website">Website or social profile</label>
+                  <input id="gc-website" name="Website or Social Profile" type="text" placeholder="https:// or @handle">
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+              </div>
 
-            <div class="field">
-              <label for="gc-message">Message *</label>
-              <textarea id="gc-message" name="Message" rows="6" required placeholder="Tell me a little about what you're reaching out about…"></textarea>
-              <span class="field-error" aria-live="polite"></span>
-            </div>
+              <div class="field">
+                <label for="gc-category">Inquiry category *</label>
+                <select id="gc-category" name="Inquiry Category" required>
+                  <option value="">Select a category…</option>
+                  <option>General Question</option>
+                  <option>Content Strategy</option>
+                  <option>Consulting</option>
+                  <option>Creative Direction</option>
+                  <option>Brand Collaboration</option>
+                  <option>Speaking or Media</option>
+                  <option>Resources &amp; Education</option>
+                  <option>Other</option>
+                </select>
+                <span class="field-error" aria-live="polite"></span>
+              </div>
 
-            <p class="form-note">Your details are sent securely and used only to respond to your enquiry.</p>
+              <div class="field">
+                <label for="gc-message">Tell me about your project *</label>
+                <textarea id="gc-message" name="Message" rows="6" required placeholder="Tell me a little about what you're reaching out about…"></textarea>
+                <span class="field-error" aria-live="polite"></span>
+              </div>
 
-            <div>
-              <button type="submit" class="btn btn-plum btn-lg btn-arrow">Send Message</button>
-            </div>
-          </form>
+              <p class="form-note">Your details are sent securely and used only to respond to your enquiry.</p>
+
+              <div>
+                <button type="submit" class="btn btn-plum btn-lg btn-arrow">Submit Inquiry</button>
+              </div>
+            </form>
+
+          </div>
         </div>
 
       </div>
@@ -333,7 +370,7 @@
     <div class="fs-modal">
       <button class="fs-close" type="button" aria-label="Close popup">&times;</button>
       <div class="fs-icon fs-modal-icon" aria-hidden="true">✓</div>
-      <h3 id="fsPopupTitle">Message sent successfully</h3>
+      <h3 id="fsPopupTitle">Inquiry sent</h3>
       <p>Thank you — your message has been received. I'll review it and get back to you directly.</p>
       <button type="button" class="btn btn-primary" onclick="closeFsPopup()">Close</button>
     </div>

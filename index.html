@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AllisonSaysWhat — Visibility Is Currency</title>
-  <meta name="description" content="Allison — Viral Content Strategist and Creator Educator. Helping brands and creators turn online visibility into real-world opportunities.">
+  <meta name="description" content="Allison — Viral Content Strategist helping creators and brands turn online visibility into real-world opportunities.">
   <meta property="og:title" content="AllisonSaysWhat — Visibility Is Currency">
-  <meta property="og:description" content="Viral content strategist helping brands and creators turn online visibility into real-world opportunities.">
+  <meta property="og:description" content="I'm Allison, a viral content strategist helping creators and brands turn online visibility into real-world opportunities.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="images/viral-bestie-phone.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 
-  <!-- Typography + layout refinement (index only; shared style.css / main.js untouched) -->
+  <!-- Homepage section refinements (index only; shared style.css / main.js untouched) -->
   <style>
     body, button, input, textarea, select {
       font-family: 'Urbanist', 'Inter', system-ui, -apple-system, sans-serif;
@@ -26,19 +26,112 @@
     .result-number, .result-label, .card-link, .nav-list a, .nav-drop-btn {
       font-family: 'Urbanist', 'Inter', system-ui, -apple-system, sans-serif;
     }
-    .display { font-weight: 700; letter-spacing: -0.02em; }
-    .h2 { font-weight: 600; letter-spacing: -0.015em; }
+    .display { font-weight: 800; letter-spacing: -0.032em; }
+    .h2 { font-weight: 700; letter-spacing: -0.025em; }
     .display em, .h2 em { font-style: italic; }
-    .credibility-stats {
+
+    /* ---------- 02. Performance & credibility panel ---------- */
+    .credibility-panel {
+      background: var(--charcoal-2);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 4vw, 48px);
+      max-width: 760px;
+      margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 32px 72px;
-      margin: 48px auto 64px;
-      text-align: center;
+      flex-direction: column;
     }
-    @media (max-width: 640px) {
-      .credibility-stats { gap: 28px; }
+    .credibility-item {
+      padding: clamp(22px, 3vw, 30px) 0;
+      border-bottom: 1px solid var(--line-light);
+    }
+    .credibility-item:first-child { padding-top: 0; }
+    .credibility-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .credibility-number {
+      font-family: 'Urbanist', 'Inter', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--cream);
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .credibility-number .suffix {
+      font-size: 0.55em;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--plum-light);
+      margin-left: 2px;
+    }
+    .credibility-desc {
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: rgba(245,240,230,0.72);
+      margin: 0;
+      max-width: 48ch;
+    }
+    .credibility-total-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--plum-light);
+      margin-bottom: 10px;
+    }
+    .credibility-total-number {
+      font-family: 'Urbanist', 'Inter', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--cream);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 10px;
+    }
+
+    /* ---------- 03. Brand philosophy card ---------- */
+    .philosophy-card {
+      background: var(--plum);
+      color: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: clamp(32px, 6vw, 72px);
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .philosophy-card .h2 {
+      color: var(--cream);
+      margin-bottom: 28px;
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
+    }
+    .philosophy-card .h2 em { color: var(--plum-light); }
+    .philosophy-card p {
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      line-height: 1.6;
+      color: rgba(245,240,230,0.9);
+      margin: 0 0 1.1em;
+      max-width: 58ch;
+    }
+    .philosophy-card p:last-child { margin-bottom: 0; }
+
+    /* ---------- 04. My Story preview ---------- */
+    .story-preview .h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); margin-bottom: 16px; }
+    .story-preview .story-emphasis {
+      font-family: 'Urbanist', 'Inter', sans-serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--plum);
+      margin: 0 0 20px;
+    }
+    .story-preview .lead { margin-bottom: 0; }
+
+    @media (max-width: 560px) {
+      .credibility-panel { padding: 24px; }
     }
   </style>
 </head>
@@ -85,17 +178,17 @@
 
 <main>
 
-<!-- ============ HERO ============ -->
+<!-- ============ 01. HOMEPAGE HERO ============ -->
 <section class="hero hero--refined">
   <div class="container hero-grid">
     <div class="hero-copy" data-reveal>
-      <p class="eyebrow">Allison — Viral Content Strategist &amp; Creator Educator</p>
-      <h1 class="display">Visibility is <em>currency</em>.</h1>
-      <p class="lead">Viral content strategist helping brands and creators turn online visibility into real-world opportunities.</p>
+      <p class="eyebrow">AllisonSaysWhat</p>
+      <h1 class="display">Visibility is <em>currency.</em></h1>
+      <p class="lead">I'm Allison, a viral content strategist helping creators and brands turn online visibility into real-world opportunities.</p>
 
       <div class="cta-row">
-        <a href="#learn-from-me" class="btn btn-primary btn-arrow">Learn From Me</a>
-        <a href="#work-with-me" class="btn btn-ghost">Work With Me</a>
+        <a href="resources.html" class="btn btn-primary btn-arrow">Learn From Me</a>
+        <a href="work-with-me.html" class="btn btn-ghost">Work With Me</a>
       </div>
     </div>
 
@@ -109,158 +202,98 @@
   </div>
 </section>
 
-<!-- ============ CREDIBILITY & RESULTS ============ -->
-<section class="section-cream-2" id="credibility">
+<!-- ============ 02. PERFORMANCE AND CREDIBILITY ============ -->
+<section class="section-dark" id="credibility">
   <div class="container">
     <div class="section-head center" data-reveal>
-      <p class="eyebrow">Credibility</p>
-      <h2 class="h2">Built on <em>real attention</em> — not theory.</h2>
-      <p class="lead">Allison's understanding of content comes from doing the work: creating, testing, studying and iterating — and from watching the numbers confirm what actually makes people watch.</p>
+      <p class="eyebrow light">Performance &amp; credibility</p>
+      <h2 class="h2" style="color: var(--cream);">Built on <em>real attention.</em></h2>
     </div>
 
-    <div class="hero-results credibility-stats" data-reveal data-delay="1">
-      <div class="result">
-        <div class="result-number">
-          <span data-count="55">0</span><span class="result-suffix">M+</span>
+    <div class="credibility-panel" data-reveal data-delay="1">
+
+      <div class="credibility-item">
+        <div class="credibility-number">
+          <span data-count="55">55</span><span class="suffix">M+</span>
         </div>
-        <span class="result-label"><strong>Organic views</strong> in under one year</span>
+        <p class="credibility-desc">Organic views generated across personal and client content in under one year.</p>
       </div>
 
-      <!--
-        Configurable counter.
-        Set data-count to the verified full numerical total (no abbreviation).
-        This is a static figure — no live platform connection is implied.
-      -->
-      <div class="result">
-        <div class="result-number">
-          <span data-count="100000000">0</span>
+      <div class="credibility-item">
+        <div class="credibility-number">
+          <span data-count="30">30</span><span class="suffix">+</span>
         </div>
-        <span class="result-label"><strong>Total views &amp; amplified reach</strong> — organic plus platform-paid</span>
+        <p class="credibility-desc">Videos selected by TikTok and brands for paid promotion and advertising.</p>
       </div>
-    </div>
 
-    <div class="grid grid-3">
-      <article class="card" data-reveal>
-        <div class="icon" aria-hidden="true">✦</div>
-        <h3>Content Strategy</h3>
-        <p>Positioning, hooks, structure and storytelling built from an understanding of what makes audiences keep watching and sharing.</p>
-      </article>
-      <article class="card" data-reveal data-delay="1">
-        <div class="icon" aria-hidden="true">✦</div>
-        <h3>Audience Psychology</h3>
-        <p>Understanding why people stop scrolling, why they keep watching, and what makes them return for more.</p>
-      </article>
-      <article class="card" data-reveal data-delay="2">
-        <div class="icon" aria-hidden="true">✦</div>
-        <h3>Platform Behaviour</h3>
-        <p>Organic visibility, platform signals and the patterns behind content that spreads — studied through live experimentation.</p>
-      </article>
+      <div class="credibility-item">
+        <div class="credibility-number">
+          <span aria-hidden="true">~</span><span data-count="100">100</span><span class="suffix">M+</span>
+        </div>
+        <p class="credibility-desc">Estimated views generated through paid amplification.</p>
+      </div>
+
+      <!-- Configurable estimated total. Static baseline; no live API connection is implied. -->
+      <div class="credibility-item">
+        <div class="credibility-total-label">Estimated total views</div>
+        <div class="credibility-total-number">
+          <span data-count="155001041">155,001,041</span>
+        </div>
+        <p class="credibility-desc">Organic and paid promotional views combined.</p>
+      </div>
+
     </div>
   </div>
 </section>
 
-<!-- ============ MY STORY ============ -->
-<section class="section-dark tight">
-  <div class="container container-narrow center">
-    <p class="eyebrow light" data-reveal>My Story</p>
-    <blockquote class="pull-quote" style="margin: 0 auto 28px;" data-reveal data-delay="1">
-      I spent most of my life fearing visibility. Now I teach creators and brands how to turn visibility into currency.
-      <cite>Allison</cite>
-    </blockquote>
-    <div data-reveal data-delay="2">
-      <a href="about.html" class="btn btn-ghost-light btn-arrow">Read My Story</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ LEARN FROM ME ============ -->
-<section id="learn-from-me">
+<!-- ============ 03. THE BRAND PHILOSOPHY ============ -->
+<section class="section-cream-2 tight">
   <div class="container">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">Learn From Me</p>
-      <h2 class="h2">Understand attention. Build content that earns it.</h2>
-      <p class="lead">Content strategy, hooks, storytelling, audience psychology and organic visibility — taught through guides, masterclasses and coaching designed to make you a better creator.</p>
+    <div class="philosophy-card" data-reveal>
+      <h2 class="h2">Attention Creates <em>Opportunity.</em></h2>
+      <p>Visibility isn't just about getting views. It's about what those views can do for you.</p>
+      <p>More visibility means more opportunities to grow an audience, attract customers, secure partnerships and generate revenue.</p>
+      <p>Understanding what captures attention is one of the most valuable skills you can develop in a digital economy.</p>
     </div>
+  </div>
+</section>
 
-    <div class="grid grid-2" style="margin-top: 56px;">
-      <article class="card" data-reveal>
-        <div class="icon" aria-hidden="true">01</div>
-        <h3>What you'll learn</h3>
-        <ul class="feature-list">
-          <li>Content strategy foundations</li>
-          <li>Hooks &amp; storytelling</li>
-          <li>Audience psychology &amp; retention</li>
-          <li>Organic visibility &amp; platform behaviour</li>
-        </ul>
-      </article>
-
-      <article class="card" data-reveal data-delay="1">
-        <div class="icon" aria-hidden="true">02</div>
-        <h3>Where to start</h3>
-        <ul class="feature-list">
-          <li><a href="resources.html#free-guide">Free Guide</a></li>
-          <li><a href="resources.html#masterclass">Viral Hacking Masterclass</a></li>
-          <li><a href="resources.html#coaching">Coaching</a></li>
-        </ul>
+<!-- ============ 04. MY STORY — HOMEPAGE PREVIEW ============ -->
+<section class="tight" id="my-story">
+  <div class="container">
+    <div class="feature-split reverse story-preview">
+      <div class="feature-media" data-reveal>
+        <img src="allison sunset.png"
+             alt="Allison — personal editorial photograph"
+             width="800" height="1000" loading="lazy">
+      </div>
+      <div class="feature-copy" data-reveal data-delay="1">
+        <p class="eyebrow">My Story</p>
+        <h2 class="h2">I spent most of my life fearing visibility.</h2>
+        <p class="story-emphasis">Now I teach creators and brands how to turn visibility into currency.</p>
+        <p class="lead">What I once feared most eventually became one of my greatest professional assets. Facing that fear changed the trajectory of my life, my career and the way I understand attention.</p>
         <div class="cta-row">
-          <a href="resources.html" class="btn btn-primary btn-arrow">Explore Resources</a>
-          <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-ghost">Book a 1:1 Call</a>
+          <a href="about.html" class="btn btn-plum btn-arrow">Read My Story</a>
         </div>
-      </article>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ WORK WITH ME ============ -->
-<section class="section-cream-2" id="work-with-me">
+<!-- ============ 06. WORK WITH ME + TESTIMONIALS ============ -->
+<section class="section-dark" id="work-with-me">
   <div class="container">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">Work With Me</p>
-      <h2 class="h2">Professional collaborations, built on attention.</h2>
-      <p class="lead">Beyond teaching, Allison works directly with brands and partners — bringing an understanding of attention to strategy, creative and campaigns.</p>
+
+    <div class="section-head center" style="margin-top: 80px;" data-reveal>
+      <p class="eyebrow light">Testimonials</p>
+      <h2 class="h2" style="color: var(--cream);">what people are <em>saying.</em></h2>
     </div>
 
-    <div class="grid grid-2" style="margin-top: 56px;">
-      <article class="card" data-reveal>
-        <div class="icon" aria-hidden="true">01</div>
-        <h3>For Brands &amp; Partners</h3>
-        <ul class="feature-list">
-          <li>Brand partnerships</li>
-          <li>Creative collaborations</li>
-          <li>Licensing</li>
-          <li>Speaking &amp; media</li>
-        </ul>
-        <a href="for-brands.html" class="card-link btn-arrow">For Brands</a>
-      </article>
-
-      <article class="card" data-reveal data-delay="1">
-        <div class="icon" aria-hidden="true">02</div>
-        <h3>Strategy &amp; Direction</h3>
-        <ul class="feature-list">
-          <li>Content strategy</li>
-          <li>Consulting</li>
-          <li>Creative direction</li>
-        </ul>
-        <a href="work-with-me.html" class="card-link btn-arrow">Work With Me</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ TESTIMONIALS ============ -->
-<section>
-  <div class="container">
-    <div class="section-head center" data-reveal>
-      <p class="eyebrow">Testimonials</p>
-      <h2 class="h2">What people say.</h2>
-      <p class="lead">Real experiences from creators and individuals who have worked with Allison.</p>
-    </div>
-
-    <div class="testimonial-grid" style="margin-top: 48px;">
+    <div class="testimonial-grid" style="margin-top: 40px;">
 
       <article class="testimonial" data-reveal>
-        <p>“Allison helped me go from 200 followers to 1k in a few days! I can’t believe how many followers I’m up to now over 1k and some of my videos having that great views and likes in only a couple of days! Even one of my non talking videos I had like 2K views!!! 
-        </p>
+        <p>“Allison helped me go from 200 followers to 1k in a few days! I can’t believe how many followers I’m up to now over 1k and some of my videos having that great views and likes in only a couple of days! Even one of my non talking videos I had like 2K views!!! So many new followers today! 
+          .”</p>
         <div class="testimonial-author">
           <div class="testimonial-avatar" aria-hidden="true">T</div>
           <div>
@@ -300,11 +333,11 @@
 <section class="cta-banner">
   <div class="container">
     <p class="eyebrow light" data-reveal>Ready when you are</p>
-    <h2 class="h2" data-reveal data-delay="1">Ready to Make Your Content <em style="color: var(--plum-light);">Work Harder?</em></h2>
-    <p class="lead" data-reveal data-delay="2">Whether you want to learn the fundamentals or bring me in to work on strategy, the first step is the same.</p>
+    <h2 class="h2" data-reveal data-delay="1">Let's create something <em style="color: var(--plum-light);">worth watching.</em></h2>
+    <p class="lead" data-reveal data-delay="2">Interested in working together? Tell me a little about yourself, your brand and what you have in mind.</p>
     <div class="cta-row" data-reveal data-delay="3">
-      <a href="contact.html" class="btn btn-primary btn-arrow">Start a Conversation</a>
-      <a href="https://stan.store/allisonsayswhat/p/book-a-11-call-with-me-5tbydzlf" class="btn btn-ghost-light">Book a Call</a>
+      <a href="contact.html" class="btn btn-primary btn-arrow">Get In Touch</a>
+      <a href="work-with-me.html" class="btn btn-ghost-light">Work With Me</a>
     </div>
   </div>
 </section>
@@ -325,11 +358,9 @@
           <a href="https://www.instagram.com/allisonsayswhat?knvt=MWxheXl4MWsxOTNheg==" aria-label="Instagram">
             <i class="fa-brands fa-instagram"></i>
           </a>
-
           <a href="https://www.tiktok.com/@allisonsayswhat?_r=1&_t=ZS-9CQogd5TE3C" aria-label="TikTok">
             <i class="fa-brands fa-tiktok"></i>
           </a>
-
           <a href="https://www.facebook.com/Allisonsayswhat" aria-label="Facebook">
             <i class="fa-brands fa-facebook-f"></i>
           </a>
@@ -369,7 +400,7 @@
     </div>
 
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> AllisonSaysWhat. All rights reserved.</span>
+      <span>© <span data-year>2025</span> AllisonSaysWhat. All rights reserved.</span>
       <span>Business email &amp; social links to be added</span>
     </div>
   </div>

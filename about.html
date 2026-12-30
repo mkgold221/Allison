@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My Story — AllisonSaysWhat</title>
-  <meta name="description" content="Allison's story — from feeling uncomfortable with visibility to helping creators and brands understand attention and content strategy.">
+  <meta name="description" content="Allison's story — from hiding in bathroom stalls to building a business around understanding human attention.">
   <meta property="og:title" content="My Story — AllisonSaysWhat">
-  <meta property="og:description" content="I spent most of my life fearing visibility. Now I teach creators and brands how to turn visibility into currency.">
+  <meta property="og:description" content="I spent most of my life trying not to be seen. Then I learned how to be seen on purpose.">
   <meta property="og:type" content="profile">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 
-  <!-- Typography + storytelling refinements (about page only; shared style.css / main.js untouched) -->
+  <!-- Typography + editorial story refinements (about page only; shared style.css / main.js untouched) -->
   <style>
     body, button, input, textarea, select {
       font-family: 'Urbanist', 'Inter', system-ui, -apple-system, sans-serif;
@@ -29,10 +29,100 @@
     .h2 { font-weight: 600; letter-spacing: -0.015em; }
     .display em, .h2 em { font-style: italic; }
 
-    /* Storytelling rhythm */
+    /* Story copy rhythm */
     .story-copy p + p { margin-top: 1.1em; }
-    .story-copy .eyebrow { margin-bottom: 14px; }
-    .story-copy .h2 { margin-bottom: 18px; }
+    .story-copy .lead { margin-bottom: 0; }
+
+    /* Editorial opening statement */
+    .story-opening {
+      padding: clamp(80px, 12vw, 160px) 0;
+      text-align: center;
+    }
+    .story-opening-text {
+      font-family: 'Urbanist', 'Inter', sans-serif;
+      font-size: clamp(1.7rem, 4.2vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--cream);
+      max-width: 22ch;
+      margin: 0 auto;
+    }
+    .story-opening-text + .story-opening-text {
+      margin-top: 10px;
+    }
+    .story-opening-text em {
+      font-style: italic;
+      color: var(--plum-light);
+      font-weight: 700;
+    }
+
+    /* Standalone statement beats pulled directly from the story */
+    .story-statement {
+      font-family: 'Urbanist', 'Inter', sans-serif;
+      font-size: clamp(1.25rem, 2.4vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.018em;
+      color: var(--charcoal);
+      text-align: center;
+      max-width: 30ch;
+      margin: 0 auto;
+    }
+    .story-statement em {
+      font-style: italic;
+      color: var(--plum);
+    }
+
+    /* Full-width editorial image breather */
+    .story-full-image {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+    .story-full-image img {
+      width: 100%;
+      height: auto;
+      max-height: 78vh;
+      object-fit: cover;
+      display: block;
+    }
+    @media (max-width: 640px) {
+      .story-full-image img { max-height: 60vh; }
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      font-family: 'Urbanist', 'Inter', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.022em;
+      color: var(--charcoal);
+      text-align: center;
+      margin: 0 auto;
+      border: none;
+      padding: 0;
+      max-width: 24ch;
+    }
+    .pull-quote em {
+      font-style: italic;
+      color: var(--plum);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: 20px;
+      font-size: 0.45em;
+      font-style: normal;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.55;
+    }
+    .section-dark .pull-quote,
+    .cta-banner .pull-quote { color: var(--cream); }
+    .section-dark .pull-quote em { color: var(--plum-light); }
 
     /* 55M+ milestone */
     .milestone {
@@ -57,25 +147,21 @@
       color: var(--cream);
     }
 
-    /* Stage list inside the experiment section */
-    .story-list {
-      list-style: none;
-      padding: 0;
-      margin: 28px 0 0;
-      display: grid;
-      gap: 14px;
+    /* Closing statement */
+    .story-closing-statement {
+      font-family: 'Urbanist', 'Inter', sans-serif;
+      font-size: clamp(1.7rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.028em;
+      color: var(--cream);
+      text-align: center;
+      max-width: 22ch;
+      margin: clamp(40px, 6vw, 64px) auto 0;
     }
-    .story-list li {
-      position: relative;
-      padding-left: 26px;
-      line-height: 1.5;
-    }
-    .story-list li::before {
-      content: "✦";
-      position: absolute;
-      left: 0;
-      top: 0;
-      opacity: 0.65;
+    .story-closing-statement em {
+      font-style: italic;
+      color: var(--plum-light);
     }
   </style>
 </head>
@@ -106,7 +192,7 @@
 <div class="mobile-menu" id="mobileMenu" hidden>
   <ul class="mobile-nav">
     <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">My Story</a></li>
+    <li><a href="about.html" aria-current="page">My Story</a></li>
     <li><a href="resources.html">Learn From Me</a></li>
     <li><a href="work-with-me.html">Work With Me</a></li>
     <li><a href="contact.html">Contact</a></li>
@@ -117,133 +203,123 @@
 <main>
 
   <!-- ============ OPENING STATEMENT ============ -->
-  <section class="page-hero">
+  <section class="story-opening section-dark">
     <div class="container">
-      <p class="eyebrow" data-reveal>My Story</p>
-      <h1 class="display" data-reveal data-delay="1">I spent most of my life <em>fearing visibility.</em></h1>
-      <p class="lead" data-reveal data-delay="2">Now I teach creators and brands how to turn visibility into currency.</p>
+      <p class="story-opening-text" data-reveal>I spent most of my life trying not to be seen.</p>
+      <p class="story-opening-text" data-reveal data-delay="1">Then I learned how to be seen <em>on purpose.</em></p>
     </div>
   </section>
 
-  <!-- ============ STAGE 1 — BEHIND THE SCENES ============ -->
+  <!-- ============ FEAR OF VISIBILITY ============ -->
   <section class="tight">
-    <div class="container container-narrow story-copy">
-      <p class="eyebrow" data-reveal>Behind the scenes</p>
-      <h2 class="h2" data-reveal data-delay="1">I was always comfortable helping <em>other people</em> get attention.</h2>
-      <p class="lead" data-reveal data-delay="2">I spent most of my career behind the scenes in marketing and social media. I was always comfortable helping other people and brands get attention, but I hated being visible myself and avoided being the person in front of the camera.</p>
-      <!-- Allison can expand this chapter with additional personal story copy here. -->
-    </div>
-  </section>
-
-  <!-- ============ STAGE 2 — FEAR OF VISIBILITY ============ -->
-  <section class="section-cream-2 tight">
     <div class="container">
       <div class="feature-split">
         <div class="feature-media" data-reveal>
-          <img src="allison sunset.png" alt="Allison — full-body black-lace rooftop sunset" width="800" height="1000" loading="lazy">
+          <img src="ally denim back.jpg" alt="Allison facing away toward the water" width="800" height="1000" loading="lazy">
         </div>
         <div class="feature-copy story-copy" data-reveal data-delay="1">
-          <p class="eyebrow">Fearing visibility</p>
-          <h2 class="h2">I avoided being <em>the person in front of the camera.</em></h2>
-          <p class="lead">I hated being visible myself. For a long time, staying behind the scenes felt safer than putting my face, my voice and my ideas out in public.</p>
-          <!-- Additional story copy about Allison's relationship with visibility can be added here. -->
+          <p class="lead">For most of my life, I was terrified of attention. The fear of being judged, embarrassed or simply being seen was so intense that I would physically shake, turn red and sometimes dissociate. I used to eat lunch in bathroom stalls, and my fear of public speaking was so severe that I was excused from giving speeches during college.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ STAGE 3 — THE DECISION & THE EXPERIMENT ============ -->
-  <section class="tight">
-    <div class="container container-narrow story-copy">
-      <p class="eyebrow" data-reveal>The experiment</p>
-      <h2 class="h2" data-reveal data-delay="1">I decided to push myself <em>into the spotlight.</em></h2>
-      <p class="lead" data-reveal data-delay="2">Over the last year, I intentionally pushed myself into the spotlight and treated my own content like a giant experiment. I tested different topics, niches, hooks, storytelling styles, audience psychology, retention patterns, and platform behaviour — because I wanted to understand what actually makes people stop, watch, share and remember something.</p>
-
-      <ul class="story-list" data-reveal data-delay="3">
-        <li>Topics &amp; niches</li>
-        <li>Hooks &amp; storytelling styles</li>
-        <li>Audience psychology</li>
-        <li>Retention patterns</li>
-        <li>Platform behaviour</li>
-      </ul>
+  <!-- ============ STATEMENT BEAT ============ -->
+  <section class="tight section-cream-2">
+    <div class="container container-narrow center">
+      <p class="story-statement" data-reveal>Pretty ironic considering what I do for a living now.</p>
     </div>
   </section>
 
-  <!-- ============ STAGE 4 — WHAT SHE LEARNED ============ -->
-  <section class="section-cream-2 tight">
-    <div class="container container-narrow center story-copy">
-      <p class="eyebrow" data-reveal>What the experiment taught me</p>
-      <blockquote class="pull-quote" style="margin: 0 auto 28px;" data-reveal data-delay="1">
-        Visibility isn't just about being seen. It creates opportunity.
+  <!-- ============ ENTREPRENEUR ============ -->
+  <section class="tight">
+    <div class="container">
+      <div class="feature-split reverse">
+        <div class="feature-media" data-reveal>
+          <img src="ally denim smile.jpg" alt="Allison in denim — portrait" width="800" height="1000" loading="lazy">
+        </div>
+        <div class="feature-copy story-copy" data-reveal data-delay="1">
+          <p class="lead">I've always been an entrepreneur at heart. In 2018, I graduated from Florida Atlantic University with a bachelor's degree in business administration. While there, I competed in a statewide entrepreneurship pitch competition, earning both Daveler Fellow and Scholar recognition and $5,000 in venture funding despite being absolutely terrified throughout my presentation.</p>
+          <p class="lead">I went on to build a career in business operations, marketing and leadership, helping scale a startup into a multimillion-dollar business. Those years challenged me in ways I never anticipated, forcing me to confront my fear of authority, establish boundaries and learn how to advocate for myself.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MOTHERHOOD ============ -->
+  <section class="section-dark tight">
+    <div class="container container-narrow story-copy">
+      <p class="story-statement" data-reveal style="color: var(--cream);">But becoming a mother changed everything.</p>
+      <p class="lead" data-reveal data-delay="1" style="margin: 32px auto 0; max-width: 56ch; text-align: center;">I started questioning what I was willing to tolerate, what I wanted to model for my daughter and whether the life I was building actually aligned with what mattered most to me. Eventually, I walked away from my corporate career to pursue entrepreneurship from home.</p>
+    </div>
+  </section>
+
+  <!-- ============ FULL-WIDTH EDITORIAL IMAGE ============ -->
+  <figure class="story-full-image" data-reveal>
+    <img src="ally denim sunglasses.jpg" alt="Allison in denim — editorial portrait" width="1600" height="900" loading="lazy">
+  </figure>
+
+  <!-- ============ TIKTOK ============ -->
+  <section class="tight section-cream-2">
+    <div class="container container-narrow story-copy">
+      <p class="lead" data-reveal>In late 2025, I downloaded TikTok for the first time. I had no audience, no content creation experience and was still terrified of being on camera.</p>
+      <p class="lead" data-reveal data-delay="1">Ironically, one of my first viral videos was about panic attacks.</p>
+      <p class="lead" data-reveal data-delay="2">As more of my videos started reaching hundreds of thousands and eventually millions of people, I became obsessed with understanding WHY. What made people stop scrolling? What made them share something? What made one video resonate with millions while another barely reached anyone?</p>
+    </div>
+  </section>
+
+  <!-- ============ BREAKTHROUGH & THE WHY ============ -->
+  <section class="tight">
+    <div class="container container-narrow story-copy">
+      <p class="lead" data-reveal>One of my biggest breakthroughs was a video about how little time working adults have left with their children and families. It was deeply personal to me, and it went on to generate over 9 million views.</p>
+      <p class="story-statement" data-reveal data-delay="1" style="margin: 40px auto;">That's when everything clicked.</p>
+      <p class="lead" data-reveal data-delay="2" style="text-align: center; margin: 0 auto;">The same principles of marketing and consumer behavior I'd studied in business school and applied throughout my professional career were the principles driving viral content.</p>
+    </div>
+  </section>
+
+  <!-- ============ PULL QUOTE ============ -->
+  <section class="tight section-cream-2">
+    <div class="container container-narrow center">
+      <blockquote class="pull-quote" data-reveal>
+        I was reverse-engineering human attention.
         <cite>Allison</cite>
       </blockquote>
-      <p class="lead" data-reveal data-delay="2" style="margin: 0 auto; max-width: 56ch;">It can lead to customers, clients, brand partnerships, licensing, authority and revenue. That realisation is the reason I teach this work.</p>
     </div>
   </section>
 
   <!-- ============ 55M+ MILESTONE ============ -->
   <section class="section-dark tight">
     <div class="container container-narrow center story-copy">
-      <p class="eyebrow light" data-reveal>The result</p>
+      <p class="eyebrow light" data-reveal>The milestone</p>
       <div class="milestone" data-reveal data-delay="1">
         <span class="milestone-number">55M+</span>
-        <span class="milestone-label">organic views in under one year</span>
+        <span class="milestone-label">views in the first year</span>
       </div>
-      <p class="lead" data-reveal data-delay="2">That year of experimentation generated more than 55 million organic views across my own content in under a year — and even more when client results and platform-paid amplification are included.</p>
+      <p class="lead" data-reveal data-delay="2">Within my first year, my own accounts and selected coaching client content collectively generated more than 55 million views. I had multiple educational videos selected by TikTok for use in their promotional ads, established brand partnerships, secured content licensing opportunities and built a business around understanding what makes content resonate with people.</p>
     </div>
   </section>
 
-  <!-- ============ STAGE 5 — WHAT SHE DOES NOW ============ -->
-  <section>
-    <div class="container">
-      <div class="feature-split reverse">
-        <div class="feature-media" data-reveal>
-          <img src="allison striped shirt.png" alt="Allison — black-lace with phone against concrete barrier" width="800" height="1000" loading="lazy">
-        </div>
-        <div class="feature-copy story-copy" data-reveal data-delay="1">
-          <p class="eyebrow">What I do now</p>
-          <h2 class="h2">From behind the scenes <em>to in front of the camera.</em></h2>
-          <p class="lead">Today I help creators and brands apply the same lessons: how to earn attention with hooks that hold, tell stories that make people stay, and build a content strategy grounded in how people actually behave online.</p>
-          <!-- Additional copy about Allison's current work can be added here. -->
-        </div>
-      </div>
+  <!-- ============ TODAY ============ -->
+  <section class="tight">
+    <div class="container container-narrow story-copy">
+      <p class="lead" data-reveal>Today, I'm a viral content strategist helping brands and creators understand human attention, create content that connects with audiences and turn visibility into real-world opportunity.</p>
     </div>
   </section>
 
-  <!-- ============ CLOSING QUOTE ============ -->
-  <section class="section-dark tight">
-    <div class="container container-narrow center">
-      <blockquote class="pull-quote" style="margin: 0 auto;" data-reveal>
-        I spent most of my life fearing visibility. Now I teach creators and brands how to turn visibility into currency.
-        <cite>Allison</cite>
-      </blockquote>
+  <!-- ============ HUMOR BEAT ============ -->
+  <section class="tight section-cream-2">
+    <div class="container container-narrow story-copy">
+      <p class="lead" data-reveal>And yes, the woman who used to hide in bathroom stalls now publicly talks about whether her toilet paper is making her coochie itch and has companies interested in licensing that content. Life is fucking weird.</p>
     </div>
   </section>
 
-  <!-- ============ TRANSITION INTO LEARN FROM ME / WORK WITH ME ============ -->
-  <section class="section-cream-2" id="next-step">
-    <div class="container">
-      <div class="section-head center" data-reveal>
-        <p class="eyebrow">Where to next</p>
-        <h2 class="h2">Two ways to <em>keep going.</em></h2>
-        <p class="lead">Apply these lessons to your own content, or bring me in to work on strategy together.</p>
-      </div>
-
-      <div class="grid grid-2" style="margin-top: 56px;">
-        <article class="card" data-reveal>
-          <div class="icon" aria-hidden="true">01</div>
-          <h3>Learn From Me</h3>
-          <p>Content strategy, hooks, storytelling, audience psychology and organic visibility — taught through guides, masterclasses and coaching.</p>
-          <a href="resources.html" class="card-link btn-arrow">Explore Resources</a>
-        </article>
-
-        <article class="card" data-reveal data-delay="1">
-          <div class="icon" aria-hidden="true">02</div>
-          <h3>Work With Me</h3>
-          <p>Strategy, consulting, creative direction and brand partnerships for creators and brands who want content built on a real understanding of attention.</p>
-          <a href="work-with-me.html" class="card-link btn-arrow">Explore Working Together</a>
-        </article>
-      </div>
+  <!-- ============ CLOSING ============ -->
+  <section class="section-dark">
+    <div class="container container-narrow center story-copy">
+      <p class="lead" data-reveal>But the greatest lesson I've learned through all of this is that the things we fear most can become our greatest teachers and, eventually, some of our greatest assets. And sometimes, discovering what we're capable of requires leaning into the very things we've spent our lives avoiding.</p>
+      <p class="story-statement" data-reveal data-delay="1" style="color: var(--cream); margin: 32px auto;">I didn't become fearless. I just stopped letting fear make all of my decisions.</p>
+      <p class="lead" data-reveal data-delay="2">The very thing I spent most of my life avoiding became the foundation of the business I'm building today.</p>
+      <p class="story-closing-statement" data-reveal data-delay="3">Being seen can change your life.<br>I'm <em>living proof</em> of that.</p>
     </div>
   </section>
 
@@ -262,11 +338,9 @@
           <a href="https://www.instagram.com/allisonsayswhat?knvt=MWxheXl4MWsxOTNheg==" aria-label="Instagram">
             <i class="fa-brands fa-instagram"></i>
           </a>
-
           <a href="https://www.tiktok.com/@allisonsayswhat?_r=1&_t=ZS-9CQogd5TE3C" aria-label="TikTok">
             <i class="fa-brands fa-tiktok"></i>
           </a>
-
           <a href="https://www.facebook.com/Allisonsayswhat" aria-label="Facebook">
             <i class="fa-brands fa-facebook-f"></i>
           </a>
